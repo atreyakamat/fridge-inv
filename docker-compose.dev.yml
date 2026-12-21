@@ -1,0 +1,17 @@
+# Optional development overlay:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  db:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+  backend:
+    environment:
+      ENVIRONMENT: development
+      ENABLE_API_DOCS: "true"
+      SHOW_DEMO_LOGIN_HINTS: "true"
+      SEED_DEMO_DATA: "true"
+      UVICORN_WORKERS: "1"
+      CORS_ORIGINS: "http://localhost:5173,http://localhost:8080,http://127.0.0.1:5173,http://127.0.0.1:8080"
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
