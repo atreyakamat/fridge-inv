@@ -1,4 +1,7 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
+import { getApiBase, isNativeApp } from "../native";
+
 const TOKEN_KEY = "labvault_access_token";
 
 export class ApiError extends Error {
@@ -51,7 +54,7 @@ export async function apiRequest<T>(
     mergedHeaders["Authorization"] = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE}${path}${buildQuery(params)}`, {
+  const response = await fetch(`${getApiBase()}${path}${buildQuery(params)}`, {
     ...rest,
     headers: mergedHeaders,
   });
@@ -91,11 +94,22 @@ export async function apiRequest<T>(
 
 export async function downloadCsv(path: string, filename: string): Promise<void> {
   const token = getStoredToken();
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(`${getApiBase()}${path}`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   if (!response.ok) {
     throw new ApiError(`Export failed (${response.status})`, response.status);
+  }
+  if (isNativeApp) {
+    // Android WebViews ignore download links, so save the file and open the share sheet.
+    const { uri } = await Filesystem.writeFile({
+      path: filename,
+      data: await response.text(),
+      directory: Directory.Cache,
+      encoding: Encoding.UTF8,
+    });
+    await Share.share({ title: filename, files: [uri] });
+    return;
   }
   const blob = await response.blob();
   const url = window.URL.createObjectURL(blob);

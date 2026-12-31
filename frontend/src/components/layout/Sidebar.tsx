@@ -210,7 +210,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-40 flex lg:hidden">
           <div className="fixed inset-0 bg-slate-900/60" onClick={onCloseMobile} />
-          <div className="relative z-50 h-full">{content}</div>
+          <div className="relative z-50 h-full bg-[#142338] pt-[var(--safe-area-inset-top,env(safe-area-inset-top,0px))] pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))]">{content}</div>
         </div>
       )}
     </>

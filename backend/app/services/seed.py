@@ -46,6 +46,12 @@ def bootstrap_admin(db: Session) -> User:
     if existing_any_admin:
         return existing_any_admin
 
+    if settings.is_production and settings.ADMIN_PASSWORD in ("", "AdminLab@2026"):
+        raise RuntimeError(
+            "Refusing to create an administrator with an empty or published password. "
+            "Set ADMIN_PASSWORD, or set AUTO_BOOTSTRAP_ADMIN=false and use the setup wizard."
+        )
+
     admin = User(
         full_name=settings.ADMIN_FULL_NAME,
         username=settings.ADMIN_USERNAME,

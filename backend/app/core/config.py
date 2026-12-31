@@ -1,5 +1,5 @@
 from functools import lru_cache
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _INSECURE_SECRET_KEYS = {
@@ -28,13 +28,26 @@ class Settings(BaseSettings):
     ENABLE_API_DOCS: bool | None = None
     SHOW_DEMO_LOGIN_HINTS: bool | None = None
 
-    AUTO_BOOTSTRAP_ADMIN: bool = True
+    AUTO_BOOTSTRAP_ADMIN: bool = False
     ADMIN_USERNAME: str = "admin"
     ADMIN_EMAIL: str = "admin@labvault.local"
     ADMIN_FULL_NAME: str = "System Administrator"
     ADMIN_PASSWORD: str = "AdminLab@2026"
 
     SEED_DEMO_DATA: bool = False
+
+    # Failed sign-ins allowed per 15 minutes before further attempts are refused.
+    LOGIN_MAX_FAILURES_PER_IP: int = 5
+    LOGIN_MAX_FAILURES_PER_USER: int = 20
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def use_psycopg_driver(cls, value: str) -> str:
+        """Accept the plain URL that hosted Postgres dashboards give you."""
+        for prefix in ("postgresql://", "postgres://"):
+            if value.startswith(prefix):
+                return "postgresql+psycopg://" + value[len(prefix):]
+        return value
 
     @property
     def is_production(self) -> bool:

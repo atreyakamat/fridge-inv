@@ -4,7 +4,7 @@ set -euo pipefail
 echo "Running database migrations..."
 alembic upgrade head
 
-if [ "${AUTO_BOOTSTRAP_ADMIN:-true}" = "true" ]; then
+if [ "${AUTO_BOOTSTRAP_ADMIN:-false}" = "true" ]; then
   echo "Bootstrapping administrator account..."
   python -m app.scripts.bootstrap_admin
 else
@@ -22,7 +22,7 @@ FORWARDED_IPS="${FORWARDED_ALLOW_IPS:-*}"
 echo "Starting FastAPI production server (${WORKERS} worker(s))..."
 exec uvicorn app.main:app \
   --host 0.0.0.0 \
-  --port 8000 \
+  --port "${PORT:-8000}" \
   --workers "${WORKERS}" \
   --proxy-headers \
   --forwarded-allow-ips "${FORWARDED_IPS}"

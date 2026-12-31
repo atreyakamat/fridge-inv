@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -10,6 +10,7 @@ from app.models.setting import AppSetting
 from app.models.user import User, UserRole
 from app.schemas.auth import ChangePasswordRequest, LoginRequest, TokenResponse
 from app.schemas.user import UserOut
+from app.services import login_limit
 from app.services.activity import log_activity
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -55,12 +56,16 @@ def get_public_auth_config(db: Session = Depends(get_db)) -> dict:
 
 
 @router.post("/login", response_model=TokenResponse)
-def login(payload: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
+def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)) -> TokenResponse:
     username_clean = payload.username.strip()
+    ip = request.client.host if request.client else "unknown"
+    limit_name = username_clean.lower()
+    login_limit.check_allowed(ip, limit_name)
     user = db.execute(select(User).where(User.username == username_clean)).scalar_one_or_none()
     if user is None:
         user = db.execute(select(User).where(User.email == username_clean)).scalar_one_or_none()
     if user is None or not verify_password(payload.password, user.hashed_password):
+        login_limit.record_failure(ip, limit_name)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid username or password",
@@ -71,6 +76,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse
             detail="Account is deactivated. Contact an administrator.",
         )
 
+    login_limit.clear(ip, limit_name)
     token = create_access_token(
         subject=str(user.id),
         extra_claims={"username": user.username, "role": user.role.value},

@@ -21,6 +21,20 @@
   }
 }
 
+@media (max-width: 1023px) {
+  /* Wide tables scroll sideways instead of breaking codes like F01-A1-T1-B1 over five lines. */
+  .overflow-x-auto table th,
+  .overflow-x-auto table td {
+    white-space: nowrap;
+  }
+  /* Comfortable tap size, and no zoom-on-focus. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

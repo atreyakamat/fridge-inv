@@ -4,6 +4,7 @@ import { apiRequest, downloadCsv } from "../api/client";
 import type { ReportsOverview } from "../types";
 import { useToast } from "../context/ToastContext";
 import { LoadingSpinner } from "../components/ui/CommonUI";
+import { isNativeApp } from "../native";
 
 export function ReportsPage() {
   const { showToast } = useToast();
@@ -51,12 +52,14 @@ export function ReportsPage() {
           >
             <Download className="h-3.5 w-3.5" /> Export Samples CSV
           </button>
-          <button
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-2 text-xs font-medium text-white hover:bg-teal-700"
-          >
-            <Printer className="h-3.5 w-3.5" /> Print Report
-          </button>
+          {!isNativeApp && (
+            <button
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-2 text-xs font-medium text-white hover:bg-teal-700"
+            >
+              <Printer className="h-3.5 w-3.5" /> Print Report
+            </button>
+          )}
         </div>
       </div>
 
