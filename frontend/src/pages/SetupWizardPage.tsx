@@ -78,25 +78,25 @@ export function SetupWizardPage() {
         <form onSubmit={submit} className="mt-5 space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
           {error && <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
           <label htmlFor="setup-full_name" className="block text-sm font-medium text-slate-700">
-            Your name
+            Your name{" "}
             <input required minLength={2} autoComplete="name" value={form.full_name} id="setup-full_name" onChange={set("full_name")} className={field} />
           </label>
           <label htmlFor="setup-email" className="block text-sm font-medium text-slate-700">
-            Email
+            Email{" "}
             <input required type="email" autoComplete="username" value={form.email} id="setup-email" onChange={set("email")} className={field} />
           </label>
           <label htmlFor="setup-password" className="block text-sm font-medium text-slate-700">
-            Password (8 characters or more)
+            Password (8 characters or more){" "}
             <input required minLength={8} maxLength={72} type={show ? "text" : "password"} autoComplete="new-password" value={form.password} id="setup-password" onChange={set("password")} className={field} />
           </label>
           <label htmlFor="setup-confirm" className="block text-sm font-medium text-slate-700">
-            Password again
+            Password again{" "}
             <input required type={show ? "text" : "password"} autoComplete="new-password" value={form.confirm} id="setup-confirm" onChange={set("confirm")} className={field} />
           </label>
           <label className="flex items-center gap-2 text-sm text-slate-600">
             <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Show password
           </label>
-          <button disabled={busy} className="w-full rounded-lg bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60">
+          <button type="submit" disabled={busy} className="w-full rounded-lg bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60">
             {busy ? "Creating…" : "Create account"}
           </button>
         </form>
