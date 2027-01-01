@@ -67,7 +67,7 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
 
   return (
     <>
-      <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-4 sm:px-6 lg:px-8">
+      <header className="no-print sticky top-0 z-30 flex min-h-16 pt-[var(--safe-area-inset-top,env(safe-area-inset-top,0px))] items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <button
             onClick={onOpenMobileMenu}
@@ -78,11 +78,11 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
           </button>
           <button
             onClick={() => setSearchOpen(true)}
-            className="flex w-full max-w-md items-center gap-2.5 rounded-lg border border-slate-200 bg-[#F7F9FC] px-3.5 py-2 text-sm text-slate-500 hover:border-slate-300 hover:bg-white transition-colors"
+            className="flex w-full min-w-0 max-w-md items-center gap-2.5 rounded-lg border border-slate-200 bg-[#F7F9FC] px-3.5 py-2 text-sm text-slate-500 hover:border-slate-300 hover:bg-white transition-colors"
           >
             <Search className="h-4 w-4 text-slate-400 shrink-0" />
             <span className="truncate flex-1 text-left">
-              Search serials, batches, boxes, projects...
+              Search<span className="hidden sm:inline"> samples and boxes</span>
             </span>
             <kbd className="hidden sm:inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
               Ctrl K

@@ -234,8 +234,8 @@ export function SampleFormPage() {
                 {done ? <Check className="h-3.5 w-3.5" /> : s.num}
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] font-medium text-slate-500">Step {s.num}</p>
-                <p className={`text-xs font-semibold truncate ${active ? "text-slate-900" : done ? "text-emerald-900" : "text-slate-500"}`}>
+                <p className="hidden sm:block text-[11px] font-medium text-slate-500">Step {s.num}</p>
+                <p className={`text-[11px] sm:text-xs font-semibold leading-tight sm:truncate ${active ? "text-slate-900" : done ? "text-emerald-900" : "text-slate-500"}`}>
                   {s.title}
                 </p>
               </div>

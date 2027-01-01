@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LabVault</string>
+    <string name="title_activity_main">LabVault</string>
+    <string name="package_name">com.atreyakamat.labvault</string>
+    <string name="custom_url_scheme">com.atreyakamat.labvault</string>
+</resources>

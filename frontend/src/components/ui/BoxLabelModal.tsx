@@ -2,6 +2,7 @@ import { Printer } from "lucide-react";
 import type { BoxDetail } from "../../types";
 import { Modal } from "./Modal";
 import { BoxStatusBadge, formatDate } from "./StatusBadge";
+import { isNativeApp } from "../../native";
 
 export function BoxLabelModal({
   open,
@@ -80,13 +81,15 @@ export function BoxLabelModal({
         >
           Close
         </button>
-        <button
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
-        >
-          <Printer className="h-4 w-4" />
-          Print Label
-        </button>
+        {!isNativeApp && (
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
+          >
+            <Printer className="h-4 w-4" />
+            Print Label
+          </button>
+        )}
       </div>
     </Modal>
   );

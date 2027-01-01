@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Snowflake, Lock, User, AlertCircle } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
+import { isNativeApp } from "../native";
+import { ServerAddress } from "../components/ui/ServerAddress";
 
 interface PublicAuthConfig {
   lab_name: string;
@@ -134,6 +136,8 @@ export function LoginPage() {
             </div>
           )}
         </div>
+
+        {isNativeApp && <ServerAddress />}
 
         <p className="mt-6 text-center text-xs text-slate-400">
           Need an account? Ask your lab administrator.
