@@ -79,7 +79,7 @@ export function ProfilePage() {
               <RoleBadge role={profile.role} />
             </div>
             <p className="text-sm text-slate-500 mt-0.5">
-              <span className="font-mono">{profile.username}</span> · {profile.email}
+              {profile.email}
             </p>
           </div>
         </div>

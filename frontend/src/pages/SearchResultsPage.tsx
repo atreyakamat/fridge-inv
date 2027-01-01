@@ -20,7 +20,7 @@ export function SearchResultsPage() {
       return;
     }
     setLoading(true);
-    apiRequest<GlobalSearchResult>("/search", { params: { q: initialQ.trim(), limit: 50 } })
+    apiRequest<GlobalSearchResult>("/search", { params: { q: initialQ.trim(), limit: 10 } })
       .then(setResults)
       .catch(() => setResults(null))
       .finally(() => setLoading(false));
@@ -61,7 +61,7 @@ export function SearchResultsPage() {
       </form>
 
       {loading ? (
-        <LoadingSpinner label="Searching database..." />
+        <LoadingSpinner label="Searching…" />
       ) : !results ? (
         <EmptyState
           icon={<Search className="h-5 w-5" />}
@@ -70,6 +70,9 @@ export function SearchResultsPage() {
         />
       ) : (
         <div className="space-y-6">
+          {(results.samples.length === 10 || results.boxes.length === 10) && (
+            <p className="text-sm text-slate-500">Showing the first 10 of each. Type more to narrow it down.</p>
+          )}
           {/* Samples */}
           <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
             <div className="px-5 py-3.5 border-b border-slate-200 flex items-center gap-2">

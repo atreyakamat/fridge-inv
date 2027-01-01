@@ -35,7 +35,7 @@ export function ReportsPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Reports</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Live database summaries of fridge occupancy, user assignments, and project storage distribution.
+            How full each fridge is, and who and what is using the space.
           </p>
         </div>
 
@@ -135,7 +135,6 @@ export function ReportsPage() {
                   <tr key={u.user_id}>
                     <td className="px-4 py-3">
                       <p className="font-medium text-slate-900">{u.full_name}</p>
-                      <p className="text-xs text-slate-500 font-mono">{u.username}</p>
                     </td>
                     <td className="px-4 py-3 tabular-nums">{u.assigned_boxes}</td>
                     <td className="px-4 py-3 tabular-nums text-emerald-700">{u.occupied_assigned_boxes}</td>

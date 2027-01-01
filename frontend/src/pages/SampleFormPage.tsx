@@ -357,7 +357,7 @@ export function SampleFormPage() {
                 <option value="">Not specified</option>
                 {users.map((u) => (
                   <option key={u.id} value={u.id}>
-                    {u.full_name} (@{u.username})
+                    {u.full_name}
                   </option>
                 ))}
               </select>

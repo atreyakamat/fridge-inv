@@ -39,7 +39,7 @@ export function SamplesPage() {
           added_by_id: addedById || undefined,
           responsible_user_id: respUserId || undefined,
           page,
-          page_size: 25,
+          page_size: 10,
         },
       });
       setData(res);

@@ -35,6 +35,46 @@
   }
 }
 
+@media screen and (max-width: 639px) {
+  /* Each row becomes a card, so nothing is cut off sideways. */
+  table.stack,
+  table.stack tbody,
+  table.stack tr,
+  table.stack td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  table.stack thead {
+    display: none;
+  }
+  table.stack tr {
+    padding: 0.5rem 0;
+  }
+  .overflow-x-auto table.stack td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 1rem;
+    text-align: right;
+    white-space: normal;
+  }
+  table.stack td .font-mono {
+    white-space: nowrap;
+  }
+  .overflow-x-auto table.stack td {
+    flex-wrap: wrap;
+  }
+  table.stack td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    text-align: left;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

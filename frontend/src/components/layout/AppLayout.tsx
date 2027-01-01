@@ -3,13 +3,11 @@ import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { MobileNav } from "./MobileNav";
-import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { Corner3DWidget } from "../3d/Corner3DWidget";
+import { useStackedTables } from "../../hooks/useStackedTables";
 
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  // The floating 3D preview would cover a phone screen. The 3D Explorer page is still in the menu.
-  const isDesktop = useMediaQuery("(min-width: 1024px)");
+  useStackedTables();
 
   return (
     <div className="min-h-screen flex bg-[#F7F9FC]">
@@ -20,7 +18,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
-      {isDesktop ? <Corner3DWidget /> : <MobileNav onOpenMenu={() => setMobileOpen(true)} />}
+      <MobileNav onOpenMenu={() => setMobileOpen(true)} />
     </div>
   );
 }

@@ -39,54 +39,36 @@ interface NavSection {
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const { user, logout, isAdmin, canWrite, roleLabel } = useAuth();
 
-  let sections: NavSection[] = [];
-
-  if (isAdmin) {
-    sections = [
-      {
-        title: "Overview",
-        items: [{ to: "/", label: "Dashboard", icon: LayoutDashboard, end: true }],
-      },
-      {
-        title: "Storage",
-        items: [
-          { to: "/fridges", label: "Fridge Management", icon: Snowflake },
-          { to: "/storage", label: "Storage Explorer", icon: Grid3X3 },
-          { to: "/storage-3d", label: "3D Explorer", icon: Box },
-          { to: "/boxes", label: "Box Management", icon: Package },
-          { to: "/samples", label: "Sample Management", icon: TestTubes },
-        ],
-      },
-      {
-        title: "Administration",
-        items: [
-          { to: "/users", label: "User Management", icon: Users },
-          { to: "/activity", label: "Activity History", icon: History },
-          { to: "/reports", label: "Reports", icon: BarChart3 },
-          { to: "/settings", label: "Settings", icon: Settings },
-        ],
-      },
-    ];
-  } else {
-    // Everyone else gets one short menu: find, see and add samples.
-    sections = [
-      {
-        title: "Storage",
-        items: [
-          { to: "/", label: "Home", icon: LayoutDashboard, end: true },
-          { to: "/storage-3d", label: "3D Explorer", icon: Box },
-          { to: "/storage", label: "Fridges and boxes", icon: Grid3X3 },
-          ...(canWrite ? [{ to: "/samples/new", label: "Add samples", icon: PlusCircle }] : []),
-          { to: "/search", label: "Find samples", icon: Search },
-          ...(canWrite ? [{ to: "/my-boxes", label: "My boxes", icon: Package }] : []),
-        ],
-      },
-      {
-        title: "Account",
-        items: [{ to: "/profile", label: "My profile", icon: UserCircle }],
-      },
-    ];
-  }
+  const sections: NavSection[] = [
+    {
+      title: "Samples",
+      items: [
+        { to: "/", label: "Home", icon: LayoutDashboard, end: true },
+        ...(canWrite ? [{ to: "/samples/new", label: "Add samples", icon: PlusCircle }] : []),
+        { to: "/search", label: "Find", icon: Search },
+        { to: "/storage", label: "Fridges and boxes", icon: Grid3X3 },
+        { to: "/storage-3d", label: "3D view", icon: Box },
+        ...(canWrite && !isAdmin ? [{ to: "/my-boxes", label: "My boxes", icon: Package }] : []),
+      ],
+    },
+    ...(isAdmin
+      ? [
+          {
+            title: "Manage",
+            items: [
+              { to: "/fridges", label: "Fridges", icon: Snowflake },
+              { to: "/samples", label: "All samples", icon: TestTubes },
+              { to: "/boxes", label: "All boxes", icon: Package },
+              { to: "/users", label: "People", icon: Users },
+              { to: "/reports", label: "Reports", icon: BarChart3 },
+              { to: "/activity", label: "History", icon: History },
+              { to: "/settings", label: "Settings", icon: Settings },
+            ],
+          },
+        ]
+      : []),
+    { title: "Account", items: [{ to: "/profile", label: "My profile", icon: UserCircle }] },
+  ];
 
   const content = (
     <div className="flex h-full flex-col bg-[#142338] text-slate-200 w-64 border-r border-[#0e1928]">

@@ -47,19 +47,55 @@ async function database<T>(method: string, path: string, params: Params = {}, bo
   return data as T;
 }
 
-async function manageUsers<T>(action: string, data: Body = {}, userId?: number): Promise<T> {
+const NOT_DEPLOYED =
+  "Accounts are not set up yet: deploy the lab-users function in Supabase, with that exact name.";
+
+async function databaseReachable(): Promise<boolean> {
+  return database("GET", "/setup/status").then(() => true, () => false);
+}
+
+async function callUsers<T>(action: string, data: Body, userId?: number): Promise<T> {
   const { data: result, error } = await supabase.functions.invoke("lab-users", {
     body: { action, userId, data },
   });
-  if (error) {
-    if (error instanceof FunctionsHttpError) {
-      const response = error.context as Response;
-      const payload = await response.json().catch(() => null);
-      throw new ApiError(payload?.detail || `Request failed (${response.status})`, response.status, payload?.detail);
+  if (!error) return result as T;
+  if (error instanceof FunctionsHttpError) {
+    const response = error.context as Response;
+    const payload = await response.json().catch(() => null);
+    if (payload?.detail) throw new ApiError(payload.detail, response.status, payload.detail);
+    if (response.status === 404) throw new ApiError(NOT_DEPLOYED, 404);
+    if (response.status === 401) {
+      throw new ApiError("In Supabase, open the lab-users function and turn off Verify JWT.", 401);
     }
-    throw new ApiError(OFFLINE, 0);
+    throw new ApiError(`Request failed (${response.status})`, response.status);
   }
-  return result as T;
+  // A function that does not exist fails the browser's pre-check, which looks like being offline.
+  throw new ApiError((await databaseReachable()) ? NOT_DEPLOYED : OFFLINE, 0);
+}
+
+/** False only when the sign-in function is clearly missing or misconfigured. */
+export async function signInServiceReady(): Promise<boolean> {
+  try {
+    await callUsers("ping", {});
+    return true;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "";
+    return message !== NOT_DEPLOYED && !message.includes("Verify JWT");
+  }
+}
+
+/** The database keeps a short handle for each person. It is made from the email, so nobody types it. */
+async function manageUsers<T>(action: string, data: Body = {}, userId?: number): Promise<T> {
+  if (action !== "create" && action !== "bootstrap") return callUsers<T>(action, data, userId);
+  const local = String(data.email ?? "").split("@")[0].toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  const base = (local.length >= 3 ? local : `user-${local}`).slice(0, 50);
+  for (let n = 1; ; n++) {
+    try {
+      return await callUsers<T>(action, { ...data, username: n === 1 ? base : `${base}${n}` });
+    } catch (err) {
+      if (n >= 20 || !(err instanceof Error) || err.message !== "Username is already taken") throw err;
+    }
+  }
 }
 
 async function signIn(email: string, password: string): Promise<User> {

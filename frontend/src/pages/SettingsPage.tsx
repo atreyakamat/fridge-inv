@@ -87,7 +87,7 @@ export function SettingsPage() {
       {/* Lab settings */}
       <form onSubmit={handleSaveSettings} className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
         <h2 className="text-base font-semibold text-slate-900">Laboratory Configuration</h2>
-        {settings.map((s) => (
+        {settings.filter((s) => !s.key.includes("demo")).map((s) => (
           <div key={s.key}>
             <label className="block text-sm font-medium text-slate-700 mb-1">
               {humanizeSettingKey(s.key)}
