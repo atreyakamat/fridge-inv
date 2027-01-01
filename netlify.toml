@@ -1,4 +1,4 @@
-# Web version. Set VITE_API_BASE_URL in Netlify, e.g. https://<your-api>.onrender.com/api/v1
+# Web version. The Supabase project is set in frontend/src/config.ts.
 [build]
   base = "frontend"
   command = "npm run build"
@@ -8,3 +8,11 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

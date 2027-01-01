@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Plus, Edit2, Power, ShieldAlert, Search } from "lucide-react";
+import { Plus, Edit2, Power, ShieldAlert, Search, Trash2 } from "lucide-react";
 import { apiRequest } from "../api/client";
 import type { UserDetail, UserRole } from "../types";
 import { useAuth } from "../context/AuthContext";
@@ -34,6 +34,9 @@ export function UsersPage() {
 
   const [toggleTarget, setToggleTarget] = useState<UserDetail | null>(null);
   const [toggling, setToggling] = useState(false);
+
+  const [deleteTarget, setDeleteTarget] = useState<UserDetail | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async () => {
     if (!isAdmin) return;
@@ -132,6 +135,21 @@ export function UsersPage() {
       showToast(err instanceof Error ? err.message : "Action failed", "error");
     } finally {
       setToggling(false);
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await apiRequest(`/users/${deleteTarget.id}`, { method: "DELETE" });
+      showToast(`Deleted ${deleteTarget.full_name}`);
+      load();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Delete failed", "error");
+    } finally {
+      setDeleting(false);
+      setDeleteTarget(null);
     }
   };
 
@@ -252,6 +270,15 @@ export function UsersPage() {
                             <Power className="h-4 w-4" />
                           </button>
                         )}
+                        {currentUser?.id !== u.id && (
+                          <button
+                            onClick={() => setDeleteTarget(u)}
+                            title="Delete user"
+                            className="rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-700"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -326,6 +353,7 @@ export function UsersPage() {
               type="password"
               required={!editing}
               minLength={8}
+              maxLength={72}
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -363,6 +391,17 @@ export function UsersPage() {
         loading={toggling}
         onConfirm={confirmToggleActive}
         onCancel={() => setToggleTarget(null)}
+      />
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete user"
+        message={`Permanently delete ${deleteTarget?.full_name} (@${deleteTarget?.username})? This cannot be undone. People with sample history cannot be deleted; deactivate them instead.`}
+        confirmLabel="Delete"
+        destructive
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
       />
     </div>
   );

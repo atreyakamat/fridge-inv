@@ -37,7 +37,7 @@ interface NavSection {
 }
 
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
-  const { user, logout, isAdmin, isMember, isPersonnel, roleLabel } = useAuth();
+  const { user, logout, isAdmin, canWrite, roleLabel } = useAuth();
 
   let sections: NavSection[] = [];
 
@@ -67,65 +67,23 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
         ],
       },
     ];
-  } else if (isMember) {
-    sections = [
-      {
-        title: "Workspace",
-        items: [
-          { to: "/", label: "My Dashboard", icon: LayoutDashboard, end: true },
-          { to: "/storage", label: "Storage Explorer", icon: Grid3X3 },
-          { to: "/storage-3d", label: "3D Explorer", icon: Box },
-          { to: "/my-boxes", label: "My Boxes", icon: Package },
-          { to: "/samples", label: "Sample Management", icon: TestTubes },
-          { to: "/search", label: "Search Samples", icon: Search },
-        ],
-      },
-      {
-        title: "Account",
-        items: [
-          { to: "/my-activity", label: "My Activity", icon: History },
-          { to: "/profile", label: "My Profile", icon: UserCircle },
-        ],
-      },
-    ];
-  } else if (isPersonnel) {
-    sections = [
-      {
-        title: "Operations",
-        items: [
-          { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
-          { to: "/storage", label: "Storage Explorer", icon: Grid3X3 },
-          { to: "/storage-3d", label: "3D Explorer", icon: Box },
-          { to: "/samples/new", label: "Register Samples", icon: PlusCircle },
-          { to: "/search", label: "Find Samples", icon: Search },
-          { to: "/boxes", label: "Boxes", icon: Package },
-        ],
-      },
-      {
-        title: "Personal",
-        items: [
-          { to: "/my-activity", label: "My Activity", icon: History },
-          { to: "/profile", label: "Profile", icon: UserCircle },
-        ],
-      },
-    ];
   } else {
-    // Viewer (read-only)
+    // Everyone else gets one short menu: find, see and add samples.
     sections = [
       {
-        title: "Browse",
+        title: "Storage",
         items: [
-          { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
-          { to: "/storage", label: "Storage Explorer", icon: Grid3X3 },
+          { to: "/", label: "Home", icon: LayoutDashboard, end: true },
           { to: "/storage-3d", label: "3D Explorer", icon: Box },
-          { to: "/boxes", label: "Boxes", icon: Package },
-          { to: "/samples", label: "Samples", icon: TestTubes },
-          { to: "/search", label: "Search Samples", icon: Search },
+          { to: "/storage", label: "Fridges and boxes", icon: Grid3X3 },
+          ...(canWrite ? [{ to: "/samples/new", label: "Add samples", icon: PlusCircle }] : []),
+          { to: "/search", label: "Find samples", icon: Search },
+          ...(canWrite ? [{ to: "/my-boxes", label: "My boxes", icon: Package }] : []),
         ],
       },
       {
         title: "Account",
-        items: [{ to: "/profile", label: "My Profile", icon: UserCircle }],
+        items: [{ to: "/profile", label: "My profile", icon: UserCircle }],
       },
     ];
   }

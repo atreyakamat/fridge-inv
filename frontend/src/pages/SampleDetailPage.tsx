@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { Edit2, Archive, ArrowRightLeft, MapPin, AlertTriangle } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { Edit2, Archive, ArrowRightLeft, MapPin, AlertTriangle, Trash2 } from "lucide-react";
 import { apiRequest } from "../api/client";
 import type { BoxSummary, Paginated, SampleBatch, UserBrief } from "../types";
 import { useAuth } from "../context/AuthContext";
@@ -14,6 +14,8 @@ import { ConfirmDialog } from "../components/ui/ConfirmDialog";
 export function SampleDetailPage() {
   const { sampleId } = useParams();
   const { user, isAdmin, canWrite } = useAuth();
+  const navigate = useNavigate();
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const { showToast } = useToast();
 
   const [sample, setSample] = useState<SampleBatch | null>(null);
@@ -235,6 +237,14 @@ export function SampleDetailPage() {
                     <Archive className="h-3.5 w-3.5" /> Archive
                   </button>
                 </>
+              )}
+              {isAdmin && (
+                <button
+                  onClick={() => setDeleteOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                >
+                  <Trash2 className="h-3.5 w-3.5" /> Delete
+                </button>
               )}
             </div>
           )}
@@ -469,6 +479,29 @@ export function SampleDetailPage() {
         loading={busy}
         onConfirm={handleArchive}
         onCancel={() => setArchiveOpen(false)}
+      />
+
+      <ConfirmDialog
+        open={deleteOpen}
+        title="Delete sample batch"
+        message={`Permanently delete ${sample.batch_code}? This cannot be undone. Use Archive if the samples were used or discarded; delete only records entered by mistake.`}
+        confirmLabel="Delete"
+        destructive
+        loading={busy}
+        onConfirm={async () => {
+          setBusy(true);
+          try {
+            await apiRequest(`/samples/${sample.id}`, { method: "DELETE" });
+            showToast(`Deleted ${sample.batch_code}`);
+            navigate("/samples", { replace: true });
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : "Delete failed", "error");
+            setDeleteOpen(false);
+          } finally {
+            setBusy(false);
+          }
+        }}
+        onCancel={() => setDeleteOpen(false)}
       />
     </div>
   );

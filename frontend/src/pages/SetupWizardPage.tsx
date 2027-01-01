@@ -146,7 +146,7 @@ export function SetupWizardPage() {
     }
     setAdminBusy(true);
     try {
-      const res = await apiRequest<{ access_token: string; user: User }>("/setup/admin", {
+      const res = await apiRequest<User>("/setup/admin", {
         method: "POST",
         body: JSON.stringify({
           lab_name: labName.trim() || "My Laboratory",
@@ -157,7 +157,7 @@ export function SetupWizardPage() {
           password: adminPw,
         }),
       });
-      completeSetupLogin(res.access_token, res.user);
+      completeSetupLogin(res);
       setContactEmail(adminEmail.trim().toLowerCase());
       setAdminPw("");
       setAdminConfirmPw("");
@@ -520,6 +520,7 @@ export function SetupWizardPage() {
                       type={showAdminPw ? "text" : "password"}
                       required
                       minLength={8}
+              maxLength={72}
                       value={adminPw}
                       onChange={(e) => setAdminPw(e.target.value)}
                       className="w-full rounded-lg border border-slate-300 pl-3 pr-9 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
@@ -553,6 +554,7 @@ export function SetupWizardPage() {
                     type={showAdminPw ? "text" : "password"}
                     required
                     minLength={8}
+              maxLength={72}
                     value={adminConfirmPw}
                     onChange={(e) => setAdminConfirmPw(e.target.value)}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
@@ -651,6 +653,7 @@ export function SetupWizardPage() {
                       type={showUPw ? "text" : "password"}
                       required
                       minLength={8}
+              maxLength={72}
                       value={uPw}
                       onChange={(e) => setUPw(e.target.value)}
                       placeholder="Temporary password (min 8) *"

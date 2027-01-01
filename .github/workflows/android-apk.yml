@@ -17,11 +17,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt && pytest -q
+      - run: pip install --only-binary=:all: -r requirements.txt && pytest -q
         working-directory: backend
 
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migrations and test access rules
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -f supabase/tests/stub.sql
+          for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done
+          psql -f supabase/tests/smoke.sql -o /dev/null
+
   apk:
-    needs: test
+    needs: [test, database]
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -37,13 +58,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
-        env:
-          # Optional repository variable, e.g. https://your-api.onrender.com/api/v1
-          # Without it the app asks for the server address on the sign-in screen.
-          VITE_API_BASE_URL: ${{ vars.LABVAULT_API_URL }}
-      - run: npx cap sync android
+      - run: npx --no-install cap sync android
       - run: ./gradlew assembleDebug --no-daemon
         working-directory: frontend/android
       - uses: actions/upload-artifact@v4

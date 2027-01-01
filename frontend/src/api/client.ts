@@ -1,8 +1,14 @@
+/**
+ * The screens call `apiRequest` with REST-style paths. Reads and most writes go
+ * to the `lv_api` database function; anything that creates or removes a sign-in
+ * goes through Supabase Auth or the `lab-users` Edge Function.
+ */
 import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
-import { getApiBase, isNativeApp } from "../native";
-
-const TOKEN_KEY = "labvault_access_token";
+import { FunctionsHttpError } from "@supabase/supabase-js";
+import { isNativeApp } from "../native";
+import type { User } from "../types";
+import { signInEmail, supabase } from "./supabase";
 
 export class ApiError extends Error {
   status: number;
@@ -15,104 +21,122 @@ export class ApiError extends Error {
   }
 }
 
-export function getStoredToken(): string | null {
-  return localStorage.getItem(TOKEN_KEY);
+type Params = Record<string, string | number | boolean | undefined | null>;
+type Body = Record<string, unknown>;
+
+const OFFLINE = "Could not reach the server. Check your internet connection and try again.";
+
+async function database<T>(method: string, path: string, params: Params = {}, body: Body = {}): Promise<T> {
+  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== ""));
+  const { data, error, status } = await supabase.rpc("lv_api", {
+    p_method: method,
+    p_path: path,
+    p_params: clean,
+    p_body: body,
+  });
+  if (error) {
+    if (!status) throw new ApiError(OFFLINE, 0);
+    let detail: unknown = error.message;
+    try {
+      if (error.details) detail = JSON.parse(error.details);
+    } catch {
+      // not a structured error; keep the message
+    }
+    throw new ApiError(error.message, status, detail);
+  }
+  return data as T;
 }
 
-export function setStoredToken(token: string | null): void {
-  if (token) {
-    localStorage.setItem(TOKEN_KEY, token);
-  } else {
-    localStorage.removeItem(TOKEN_KEY);
+async function manageUsers<T>(action: string, data: Body = {}, userId?: number): Promise<T> {
+  const { data: result, error } = await supabase.functions.invoke("lab-users", {
+    body: { action, userId, data },
+  });
+  if (error) {
+    if (error instanceof FunctionsHttpError) {
+      const response = error.context as Response;
+      const payload = await response.json().catch(() => null);
+      throw new ApiError(payload?.detail || `Request failed (${response.status})`, response.status, payload?.detail);
+    }
+    throw new ApiError(OFFLINE, 0);
+  }
+  return result as T;
+}
+
+async function signIn(username: string, password: string): Promise<User> {
+  const { error } = await supabase.auth.signInWithPassword({ email: signInEmail(username), password });
+  if (error) {
+    if (!error.status) throw new ApiError(OFFLINE, 0);
+    throw new ApiError(error.status === 400 ? "Incorrect username or password" : error.message, error.status);
+  }
+  try {
+    return await database<User>("GET", "/auth/me");
+  } catch (err) {
+    await signOut();
+    throw err;
   }
 }
 
-function buildQuery(params?: Record<string, string | number | boolean | undefined | null>): string {
-  if (!params) return "";
-  const sp = new URLSearchParams();
-  Object.entries(params).forEach(([k, v]) => {
-    if (v !== undefined && v !== null && v !== "") {
-      sp.append(k, String(v));
-    }
-  });
-  const str = sp.toString();
-  return str ? `?${str}` : "";
+export async function hasSession(): Promise<boolean> {
+  const { data } = await supabase.auth.getSession();
+  return Boolean(data.session);
+}
+
+export async function signOut(): Promise<void> {
+  // "local" signs out this device only and works without a connection.
+  await supabase.auth.signOut({ scope: "local" });
+}
+
+async function changePassword(current: string, next: string): Promise<void> {
+  const { data } = await supabase.auth.getUser();
+  const email = data.user?.email;
+  if (!email) throw new ApiError("Please sign in again.", 401);
+  const check = await supabase.auth.signInWithPassword({ email, password: current });
+  if (check.error) throw new ApiError("Current password is incorrect", 400);
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error) throw new ApiError(error.message, error.status ?? 400);
+  await database("POST", "/auth/password-changed");
 }
 
 export async function apiRequest<T>(
   path: string,
-  options: RequestInit & { params?: Record<string, string | number | boolean | undefined | null> } = {}
+  options: { method?: string; body?: string; params?: Params } = {},
 ): Promise<T> {
-  const { params, headers, ...rest } = options;
-  const token = getStoredToken();
+  const method = options.method ?? "GET";
+  const body: Body = options.body ? JSON.parse(options.body) : {};
+  const userId = Number(/^\/users\/(\d+)$/.exec(path)?.[1]) || undefined;
 
-  const mergedHeaders: Record<string, string> = {
-    "Content-Type": "application/json",
-    ...(headers as Record<string, string>),
-  };
-  if (token) {
-    mergedHeaders["Authorization"] = `Bearer ${token}`;
+  if (method === "POST" && path === "/auth/login") {
+    return (await signIn(String(body.username), String(body.password))) as T;
   }
-
-  const response = await fetch(`${getApiBase()}${path}${buildQuery(params)}`, {
-    ...rest,
-    headers: mergedHeaders,
-  });
-
-  if (response.status === 204) {
-    return undefined as T;
+  if (method === "POST" && path === "/auth/change-password") {
+    return (await changePassword(String(body.current_password), String(body.new_password))) as T;
   }
-
-  let data: unknown = null;
-  const contentType = response.headers.get("content-type") || "";
-  if (contentType.includes("application/json")) {
-    data = await response.json();
-  } else {
-    data = await response.text();
+  if (method === "POST" && path === "/setup/admin") {
+    await manageUsers("bootstrap", body);
+    return (await signIn(String(body.username), String(body.password))) as T;
   }
+  if (method === "POST" && path === "/users") return manageUsers<T>("create", body);
+  if (method === "PATCH" && userId) return manageUsers<T>("update", body, userId);
+  if (method === "DELETE" && userId) return manageUsers<T>("delete", {}, userId);
 
-  if (!response.ok) {
-    let message = `Request failed (${response.status})`;
-    let detail: unknown = data;
-    if (data && typeof data === "object" && "detail" in data) {
-      const rawDetail = (data as { detail: unknown }).detail;
-      detail = rawDetail;
-      if (typeof rawDetail === "string") {
-        message = rawDetail;
-      } else if (rawDetail && typeof rawDetail === "object" && "message" in rawDetail) {
-        message = String((rawDetail as { message: unknown }).message);
-      } else if (Array.isArray(rawDetail) && rawDetail.length > 0) {
-        const first = rawDetail[0] as { msg?: string; loc?: string[] };
-        message = first.msg ? `${first.loc?.slice(1).join(".") || "Field"}: ${first.msg}` : message;
-      }
-    }
-    throw new ApiError(message, response.status, detail);
-  }
-
-  return data as T;
+  return database<T>(method, path, options.params, body);
 }
 
 export async function downloadCsv(path: string, filename: string): Promise<void> {
-  const token = getStoredToken();
-  const response = await fetch(`${getApiBase()}${path}`, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-  });
-  if (!response.ok) {
-    throw new ApiError(`Export failed (${response.status})`, response.status);
-  }
+  // The byte-order mark makes Excel read names with accents correctly.
+  const csv = "\uFEFF" + (await database<string>("GET", path));
   if (isNativeApp) {
     // Android WebViews ignore download links, so save the file and open the share sheet.
     const { uri } = await Filesystem.writeFile({
       path: filename,
-      data: await response.text(),
+      data: csv,
       directory: Directory.Cache,
       encoding: Encoding.UTF8,
     });
     await Share.share({ title: filename, files: [uri] });
     return;
   }
-  const blob = await response.blob();
-  const url = window.URL.createObjectURL(blob);
+  const url = window.URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;

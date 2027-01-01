@@ -2,6 +2,8 @@
 
 A clean, modular, local-first web application for tracking laboratory fridges, fixed physical storage hierarchies (`Fridge → Unit → Tray → Box`), sample batches, responsible users, occupancy status, search, reports, and append-only audit activity.
 
+> **The app now runs on Supabase, with no server.** Setup is in [`supabase/README.md`](supabase/README.md). The FastAPI and Docker sections below describe the previous self-hosted version.
+
 ## Technology Stack
 
 - **Frontend:** React 19 + TypeScript + Vite + Tailwind CSS v4 + Lucide React
