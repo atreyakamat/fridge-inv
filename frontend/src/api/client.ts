@@ -87,7 +87,8 @@ export async function signInServiceReady(): Promise<boolean> {
 /** The database keeps a short handle for each person. It is made from the email, so nobody types it. */
 async function manageUsers<T>(action: string, data: Body = {}, userId?: number): Promise<T> {
   if (action !== "create" && action !== "bootstrap") return callUsers<T>(action, data, userId);
-  const local = String(data.email ?? "").split("@")[0].toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  const email = typeof data.email === "string" ? data.email : "";
+  const local = email.split("@")[0].toLowerCase().replace(/[^a-z0-9._-]/g, "");
   const base = (local.length >= 3 ? local : `user-${local}`).slice(0, 50);
   for (let n = 1; ; n++) {
     try {

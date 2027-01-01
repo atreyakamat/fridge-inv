@@ -12,7 +12,7 @@ export function useStackedTables() {
         if (!headings.length) return;
         table.classList.add("stack");
         table.querySelectorAll("tbody tr").forEach((row) => {
-          [...row.children].forEach((cell, i) => cell.setAttribute("data-label", headings[i] ?? ""));
+          [...row.children].forEach((cell, i) => ((cell as HTMLElement).dataset.label = headings[i] ?? ""));
         });
       });
     };

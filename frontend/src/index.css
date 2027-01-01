@@ -75,6 +75,23 @@
   }
 }
 
+/* Comfortable tap targets and one page-title size on touch screens. */
+@media screen and (pointer: coarse) {
+  main button,
+  main select,
+  main summary,
+  main input:not([type="checkbox"]):not([type="radio"]) {
+    min-height: 44px;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  main h1 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
