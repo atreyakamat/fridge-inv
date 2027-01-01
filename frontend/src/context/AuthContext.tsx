@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { apiRequest, getStoredToken, setStoredToken } from "../api/client";
+import { ApiError, apiRequest, hasSession, signOut } from "../api/client";
 import type { SetupStatus, User, UserRole } from "../types";
 
 interface AuthContextValue {
@@ -8,8 +8,8 @@ interface AuthContextValue {
   needsSetup: boolean;
   setupInProgress: boolean;
   setSetupInProgress: (val: boolean) => void;
-  login: (username: string, password: string) => Promise<void>;
-  completeSetupLogin: (token: string, user: User) => void;
+  login: (email: string, password: string) => Promise<void>;
+  completeSetupLogin: (user: User) => void;
   logout: () => void;
   refreshUser: () => Promise<void>;
   refreshSetupStatus: () => Promise<void>;
@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const st = await apiRequest<SetupStatus>("/setup/status");
       setNeedsSetup(st.needs_setup);
       if (st.needs_setup) {
-        setStoredToken(null);
+        await signOut();
         setUser(null);
         setLoading(false);
         return;
@@ -67,8 +67,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // continue to token check
     }
 
-    const token = getStoredToken();
-    if (!token) {
+    if (!(await hasSession())) {
       setUser(null);
       setLoading(false);
       return;
@@ -76,8 +75,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const me = await apiRequest<User>("/auth/me");
       setUser(me);
-    } catch {
-      setStoredToken(null);
+    } catch (err) {
+      // Stay signed in through a dropped connection; sign out only if the account is refused.
+      if (err instanceof ApiError && (err.status === 401 || err.status === 403)) await signOut();
       setUser(null);
     } finally {
       setLoading(false);
@@ -88,25 +88,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     refreshUser();
   }, [refreshUser]);
 
-  const login = useCallback(async (username: string, password: string) => {
-    const res = await apiRequest<{ access_token: string; user: User }>("/auth/login", {
+  const login = useCallback(async (email: string, password: string) => {
+    const me = await apiRequest<User>("/auth/login", {
       method: "POST",
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ email, password }),
     });
-    setStoredToken(res.access_token);
-    setUser(res.user);
+    setUser(me);
     setNeedsSetup(false);
   }, []);
 
-  const completeSetupLogin = useCallback((token: string, newUser: User) => {
-    setStoredToken(token);
+  const completeSetupLogin = useCallback((newUser: User) => {
     setUser(newUser);
     setNeedsSetup(false);
     setSetupInProgress(true);
   }, []);
 
   const logout = useCallback(() => {
-    setStoredToken(null);
+    void signOut();
     setUser(null);
     setSetupInProgress(false);
   }, []);

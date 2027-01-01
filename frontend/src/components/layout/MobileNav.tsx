@@ -20,7 +20,7 @@ export function MobileNav({ onOpenMenu }: { onOpenMenu: () => void }) {
       </NavLink>
       <NavLink to="/storage" className={cls}>
         <Grid3X3 className="h-5 w-5" />
-        Storage
+        Fridges
       </NavLink>
       {canWrite && (
         <NavLink to="/samples/new" className={`${item} text-teal-700`}>

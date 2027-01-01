@@ -54,7 +54,7 @@ export function UserDetailPage() {
               <RoleBadge role={user.role} />
             </div>
             <p className="text-sm text-slate-500 mt-0.5">
-              <span className="font-mono">{user.username}</span> · {user.email} ·{" "}
+              {user.email} ·{" "}
               {user.is_active ? "Active account" : "Deactivated"}
             </p>
           </div>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Plus, Snowflake, ArrowRight, Archive, Edit2, Power } from "lucide-react";
+import { Plus, Snowflake, ArrowRight, Archive, Edit2, Power, Trash2 } from "lucide-react";
 import { apiRequest } from "../api/client";
 import type { Fridge, FridgeStatus } from "../types";
 import { useAuth } from "../context/AuthContext";
@@ -49,6 +49,9 @@ export function FridgesPage() {
 
   const [archiveTarget, setArchiveTarget] = useState<Fridge | null>(null);
   const [archiving, setArchiving] = useState(false);
+
+  const [deleteTarget, setDeleteTarget] = useState<Fridge | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -306,6 +309,13 @@ export function FridgesPage() {
                     >
                       <Archive className="h-4 w-4" />
                     </button>
+                    <button
+                      onClick={() => setDeleteTarget(f)}
+                      title="Delete fridge"
+                      className="rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-700"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
                   </div>
                 )}
               </div>
@@ -443,6 +453,30 @@ export function FridgesPage() {
           </div>
         </form>
       </Modal>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete fridge"
+        message={`Permanently delete ${deleteTarget?.code} (${deleteTarget?.name}) and its 400 boxes? This cannot be undone. A fridge that has ever held samples cannot be deleted; archive it instead.`}
+        confirmLabel="Delete"
+        destructive
+        loading={deleting}
+        onConfirm={async () => {
+          if (!deleteTarget) return;
+          setDeleting(true);
+          try {
+            await apiRequest(`/fridges/${deleteTarget.id}`, { method: "DELETE" });
+            showToast(`Deleted ${deleteTarget.code}`);
+            load();
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : "Delete failed", "error");
+          } finally {
+            setDeleting(false);
+            setDeleteTarget(null);
+          }
+        }}
+        onCancel={() => setDeleteTarget(null)}
+      />
 
       <ConfirmDialog
         open={Boolean(archiveTarget)}

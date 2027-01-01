@@ -79,7 +79,7 @@ export function ProfilePage() {
               <RoleBadge role={profile.role} />
             </div>
             <p className="text-sm text-slate-500 mt-0.5">
-              <span className="font-mono">{profile.username}</span> · {profile.email}
+              {profile.email}
             </p>
           </div>
         </div>
@@ -138,6 +138,7 @@ export function ProfilePage() {
               type="password"
               required
               minLength={8}
+              maxLength={72}
               value={pwForm.new_password}
               onChange={(e) => setPwForm({ ...pwForm, new_password: e.target.value })}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -149,6 +150,7 @@ export function ProfilePage() {
               type="password"
               required
               minLength={8}
+              maxLength={72}
               value={pwForm.confirm_password}
               onChange={(e) => setPwForm({ ...pwForm, confirm_password: e.target.value })}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"

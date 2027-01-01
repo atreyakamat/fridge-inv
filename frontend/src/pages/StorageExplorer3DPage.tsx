@@ -114,7 +114,7 @@ export function StorageExplorer3DPage() {
             3D Storage Explorer
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Interactive schematic of your laboratory freezers synced live with PostgreSQL occupancy.
+            Turn the fridge and tap a unit to see what is inside.
           </p>
         </div>
 

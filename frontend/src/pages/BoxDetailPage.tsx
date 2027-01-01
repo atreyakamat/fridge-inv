@@ -298,7 +298,6 @@ export function BoxDetailPage() {
                       </span>
                       <div>
                         <p className="text-xs font-semibold text-slate-900 leading-tight">{u.full_name}</p>
-                        <p className="font-mono text-[11px] text-slate-500 leading-tight">@{u.username}</p>
                       </div>
                     </div>
                   ))}
@@ -448,7 +447,7 @@ export function BoxDetailPage() {
               <div>
                 <dt className="text-xs font-medium text-slate-500">Created By</dt>
                 <dd className="mt-1 text-slate-900">
-                  {box.created_by ? `${box.created_by.full_name} (@${box.created_by.username})` : "System"}
+                  {box.created_by ? box.created_by.full_name : "System"}
                 </dd>
               </div>
               <div>
@@ -558,7 +557,6 @@ export function BoxDetailPage() {
                   className="rounded border-slate-300 text-teal-600"
                 />
                 <span className="font-medium text-slate-900">{u.full_name}</span>
-                <span className="font-mono text-xs text-slate-500">@{u.username}</span>
               </span>
             </label>
           ))}

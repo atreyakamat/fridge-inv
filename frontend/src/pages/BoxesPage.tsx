@@ -55,7 +55,7 @@ export function BoxesPage() {
           sort_by: sortBy,
           sort_dir: sortDir,
           page,
-          page_size: 25,
+          page_size: 10,
         },
       });
       setData(res);

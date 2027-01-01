@@ -38,7 +38,7 @@ export function ActivityHistoryPage() {
           date_from: dateFrom || undefined,
           date_to: dateTo || undefined,
           page,
-          page_size: 25,
+          page_size: 10,
         },
       });
       setData(res);
@@ -56,7 +56,7 @@ export function ActivityHistoryPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Activity History</h1>
-        <p className="mt-1 text-sm text-slate-500">Permanent record of every change made in LabVault.</p>
+        <p className="mt-1 text-sm text-slate-500">Who changed what, newest first.</p>
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">

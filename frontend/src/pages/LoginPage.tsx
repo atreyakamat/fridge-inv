@@ -3,26 +3,20 @@ import { useNavigate } from "react-router-dom";
 import { Snowflake, Lock, User, AlertCircle } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
-import { isNativeApp } from "../native";
-import { ServerAddress } from "../components/ui/ServerAddress";
 
 interface PublicAuthConfig {
   lab_name: string;
-  show_demo_logins: boolean;
-  demo_accounts: { label: string; username: string; password: string }[];
 }
 
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [authConfig, setAuthConfig] = useState<PublicAuthConfig>({
     lab_name: "LabVault",
-    show_demo_logins: false,
-    demo_accounts: [],
   });
 
   useEffect(() => {
@@ -36,7 +30,7 @@ export function LoginPage() {
     setError(null);
     setLoading(true);
     try {
-      await login(username, password);
+      await login(email, password);
       navigate("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed. Please check your credentials.");
@@ -68,19 +62,19 @@ export function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="username" className="block text-sm font-medium text-slate-700 mb-1.5">
-                Username or email
+              <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">
+                Email
               </label>
               <div className="relative">
                 <User className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  id="username"
-                  type="text"
+                  id="email"
+                  type="email"
                   autoComplete="username"
                   required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter your username"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
                   className="w-full rounded-lg border border-slate-300 pl-10 pr-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                 />
               </div>
@@ -114,30 +108,8 @@ export function LoginPage() {
             </button>
           </form>
 
-          {authConfig.show_demo_logins && authConfig.demo_accounts.length > 0 && (
-            <div className="mt-6 border-t border-slate-100 pt-4">
-              <p className="text-xs text-slate-500 mb-2 text-center">Demo quick-fill</p>
-              <div className="grid grid-cols-3 gap-2">
-                {authConfig.demo_accounts.map((acct) => (
-                  <button
-                    key={acct.username}
-                    type="button"
-                    onClick={() => {
-                      setUsername(acct.username);
-                      setPassword(acct.password);
-                      setError(null);
-                    }}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-400 hover:bg-teal-50"
-                  >
-                    {acct.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
-        {isNativeApp && <ServerAddress />}
 
         <p className="mt-6 text-center text-xs text-slate-400">
           Need an account? Ask your lab administrator.

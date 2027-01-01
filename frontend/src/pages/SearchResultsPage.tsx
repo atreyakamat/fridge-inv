@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Search, Package, TestTubes, Snowflake } from "lucide-react";
 import { apiRequest } from "../api/client";
 import type { GlobalSearchResult } from "../types";
-import { EmptyState, LoadingSpinner } from "../components/ui/CommonUI";
+import { LoadingSpinner } from "../components/ui/CommonUI";
 import { BoxStatusBadge, SampleStatusBadge } from "../components/ui/StatusBadge";
 
 export function SearchResultsPage() {
@@ -20,7 +20,7 @@ export function SearchResultsPage() {
       return;
     }
     setLoading(true);
-    apiRequest<GlobalSearchResult>("/search", { params: { q: initialQ.trim(), limit: 50 } })
+    apiRequest<GlobalSearchResult>("/search", { params: { q: initialQ.trim(), limit: 10 } })
       .then(setResults)
       .catch(() => setResults(null))
       .finally(() => setLoading(false));
@@ -35,9 +35,9 @@ export function SearchResultsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Global Search</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Find</h1>
         <p className="mt-1 text-sm text-slate-500">
-          Search across sample serial numbers (including ranges), batch IDs, box IDs, fridge IDs, projects, sample types, and users.
+          Type a serial number, project, box or name.
         </p>
       </div>
 
@@ -48,7 +48,7 @@ export function SearchResultsPage() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="e.g. S10025, IMM-0050, F01-A3-T2-B4, DNA Extract, Maya..."
+            placeholder="Serial, project, box or name"
             className="w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
           />
         </div>
@@ -61,15 +61,14 @@ export function SearchResultsPage() {
       </form>
 
       {loading ? (
-        <LoadingSpinner label="Searching database..." />
+        <LoadingSpinner label="Searching…" />
       ) : !results ? (
-        <EmptyState
-          icon={<Search className="h-5 w-5" />}
-          title="Enter a search term"
-          description="Try a sample serial number like S10025, a box identifier like F01-A3-T2-B4, or a responsible user's name."
-        />
+        <LatestSamples />
       ) : (
         <div className="space-y-6">
+          {(results.samples.length === 10 || results.boxes.length === 10) && (
+            <p className="text-sm text-slate-500">Showing the first 10 of each. Type more to narrow it down.</p>
+          )}
           {/* Samples */}
           <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
             <div className="px-5 py-3.5 border-b border-slate-200 flex items-center gap-2">
@@ -189,5 +188,34 @@ export function SearchResultsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+/** Shown before anything is typed, so the screen is never blank. */
+function LatestSamples() {
+  const [items, setItems] = useState<{ id: number; source_project: string; serial_from: string; serial_to: string; box_location_code: string }[]>([]);
+  useEffect(() => {
+    apiRequest<{ items: typeof items }>("/samples", { params: { page_size: 5 } })
+      .then((page) => setItems(page.items))
+      .catch(() => {});
+  }, []);
+  if (!items.length) return <p className="text-sm text-slate-500">Nothing stored yet.</p>;
+  return (
+    <section className="max-w-2xl">
+      <h2 className="mb-2 text-sm font-semibold text-slate-700">Latest samples</h2>
+      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+        {items.map((s) => (
+          <li key={s.id}>
+            <Link to={`/samples/${s.id}`} className="flex justify-between gap-3 p-3.5">
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-medium text-slate-900">{s.source_project}</span>
+                <span className="block truncate font-mono text-xs text-slate-500">{s.serial_from} – {s.serial_to}</span>
+              </span>
+              <span className="shrink-0 font-mono text-xs text-slate-600">{s.box_location_code}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

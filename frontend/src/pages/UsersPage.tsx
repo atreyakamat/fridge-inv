@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Plus, Edit2, Power, ShieldAlert, Search } from "lucide-react";
+import { Plus, Edit2, Power, ShieldAlert, Search, Trash2 } from "lucide-react";
 import { apiRequest } from "../api/client";
 import type { UserDetail, UserRole } from "../types";
 import { useAuth } from "../context/AuthContext";
@@ -34,6 +34,9 @@ export function UsersPage() {
 
   const [toggleTarget, setToggleTarget] = useState<UserDetail | null>(null);
   const [toggling, setToggling] = useState(false);
+
+  const [deleteTarget, setDeleteTarget] = useState<UserDetail | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async () => {
     if (!isAdmin) return;
@@ -106,7 +109,7 @@ export function UsersPage() {
           method: "POST",
           body: JSON.stringify(form),
         });
-        showToast(`Created user ${form.username}`);
+        showToast(`Created ${form.full_name}`);
       }
       setModalOpen(false);
       load();
@@ -135,11 +138,26 @@ export function UsersPage() {
     }
   };
 
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await apiRequest(`/users/${deleteTarget.id}`, { method: "DELETE" });
+      showToast(`Deleted ${deleteTarget.full_name}`);
+      load();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Delete failed", "error");
+    } finally {
+      setDeleting(false);
+      setDeleteTarget(null);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">User Management</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">People</h1>
           <p className="mt-1 text-sm text-slate-500">
             Manage administrators, members, lab personnel, and read-only viewers.
           </p>
@@ -150,7 +168,7 @@ export function UsersPage() {
           className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E]"
         >
           <Plus className="h-4 w-4" />
-          Create User
+          Add person
         </button>
       </div>
 
@@ -161,7 +179,7 @@ export function UsersPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, username, or email..."
+            placeholder="Search name or email..."
             className="w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 py-2 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
           />
         </div>
@@ -187,7 +205,6 @@ export function UsersPage() {
               <thead className="bg-slate-50/70 text-left text-xs font-medium text-slate-500">
                 <tr>
                   <th className="px-5 py-3">Name</th>
-                  <th className="px-4 py-3">Username</th>
                   <th className="px-4 py-3">Email</th>
                   <th className="px-4 py-3">Role</th>
                   <th className="px-4 py-3">Assigned Storage</th>
@@ -209,7 +226,6 @@ export function UsersPage() {
                         </span>
                       </Link>
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-xs text-slate-600">{u.username}</td>
                     <td className="px-4 py-3.5 text-xs text-slate-600">{u.email}</td>
                     <td className="px-4 py-3.5">
                       <RoleBadge role={u.role} />
@@ -252,6 +268,15 @@ export function UsersPage() {
                             <Power className="h-4 w-4" />
                           </button>
                         )}
+                        {currentUser?.id !== u.id && (
+                          <button
+                            onClick={() => setDeleteTarget(u)}
+                            title="Delete user"
+                            className="rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-700"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -265,7 +290,7 @@ export function UsersPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={editing ? `Edit User: ${editing.username}` : "Create Laboratory User"}
+        title={editing ? `Edit ${editing.full_name}` : "Add a person"}
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError && (
@@ -283,17 +308,6 @@ export function UsersPage() {
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Username *</label>
-              <input
-                required
-                disabled={Boolean(editing)}
-                value={form.username}
-                onChange={(e) => setForm({ ...form, username: e.target.value })}
-                placeholder="j.doe"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono disabled:bg-slate-100"
-              />
-            </div>
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">Role *</label>
               <select
@@ -326,6 +340,7 @@ export function UsersPage() {
               type="password"
               required={!editing}
               minLength={8}
+              maxLength={72}
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -344,7 +359,7 @@ export function UsersPage() {
               disabled={submitting}
               className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-60"
             >
-              {submitting ? "Saving..." : editing ? "Save Changes" : "Create User"}
+              {submitting ? "Saving..." : editing ? "Save Changes" : "Add person"}
             </button>
           </div>
         </form>
@@ -355,14 +370,25 @@ export function UsersPage() {
         title={toggleTarget?.is_active ? "Deactivate User Account" : "Reactivate User Account"}
         message={
           toggleTarget?.is_active
-            ? `Deactivate ${toggleTarget.full_name} (@${toggleTarget.username})? They will no longer be able to sign in, while their historical records stay preserved.`
-            : `Reactivate ${toggleTarget?.full_name} (@${toggleTarget?.username}) so they can sign in again?`
+            ? `Deactivate ${toggleTarget.full_name}? They will no longer be able to sign in, while their historical records stay preserved.`
+            : `Reactivate ${toggleTarget?.full_name} so they can sign in again?`
         }
         confirmLabel={toggleTarget?.is_active ? "Deactivate" : "Reactivate"}
         destructive={Boolean(toggleTarget?.is_active)}
         loading={toggling}
         onConfirm={confirmToggleActive}
         onCancel={() => setToggleTarget(null)}
+      />
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete user"
+        message={`Permanently delete ${deleteTarget?.full_name}? This cannot be undone. People with sample history cannot be deleted; deactivate them instead.`}
+        confirmLabel="Delete"
+        destructive
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
       />
     </div>
   );

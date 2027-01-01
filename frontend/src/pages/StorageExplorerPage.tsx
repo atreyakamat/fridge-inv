@@ -187,8 +187,8 @@ export function StorageExplorerPage() {
 
           {/* Freezer-door 5x5 grid */}
           <div className="overflow-x-auto">
-            <div className="min-w-[660px]">
-              <div className="grid grid-cols-[28px_repeat(5,1fr)] gap-3 mb-2 text-center text-xs font-medium text-slate-400">
+            <div>
+              <div className="grid grid-cols-[16px_repeat(5,minmax(0,1fr))] sm:grid-cols-[28px_repeat(5,minmax(0,1fr))] gap-1.5 sm:gap-3 mb-2 text-center text-xs font-medium text-slate-400">
                 <div />
                 {cols.map((c) => (
                   <div key={c}>{c}</div>
@@ -197,7 +197,7 @@ export function StorageExplorerPage() {
 
               <div className="space-y-3">
                 {rows.map((row) => (
-                  <div key={row} className="grid grid-cols-[28px_repeat(5,1fr)] gap-3 items-stretch">
+                  <div key={row} className="grid grid-cols-[16px_repeat(5,minmax(0,1fr))] sm:grid-cols-[28px_repeat(5,minmax(0,1fr))] gap-1.5 sm:gap-3 items-stretch">
                     <div className="flex items-center justify-center text-xs font-medium text-slate-400">
                       {row}
                     </div>
@@ -220,19 +220,19 @@ export function StorageExplorerPage() {
                         <Link
                           key={code}
                           to={`/storage/${mapData.fridge_id}/units/${u.code}`}
-                          className={`group rounded-xl border p-3.5 transition-all flex flex-col justify-between min-h-[100px] ${colors.box}`}
+                          className={`group rounded-xl border p-1.5 sm:p-3.5 transition-all flex flex-col justify-between min-h-[64px] sm:min-h-[100px] ${colors.box}`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className={`font-mono text-base font-bold ${colors.title}`}>{u.code}</span>
+                            <span className={`font-mono text-sm sm:text-base font-bold ${colors.title}`}>{u.code}</span>
                             {u.occupied_boxes > 0 && (
-                              <span className="text-[11px] font-medium text-emerald-800 tabular-nums">
+                              <span className="hidden sm:inline text-[11px] font-medium text-emerald-800 tabular-nums">
                                 {u.occupied_boxes}/16
                               </span>
                             )}
                           </div>
 
                           {/* 4 simple horizontal shelf bars representing Trays T1-T4 */}
-                          <div className="flex gap-1 my-2.5" aria-hidden="true">
+                          <div className="flex gap-0.5 sm:gap-1 my-1.5 sm:my-2.5" aria-hidden="true">
                             {[0, 1, 2, 3].map((idx) => {
                               const isOcc = idx < u.occupied_trays;
                               const isRes = !isOcc && u.occupied_trays === 0 && idx < u.reserved_boxes;
@@ -255,7 +255,7 @@ export function StorageExplorerPage() {
                             })}
                           </div>
 
-                          <p className="text-[11.5px] font-medium text-slate-600 truncate">{summaryText}</p>
+                          <p className="hidden sm:block text-[11.5px] font-medium text-slate-600 truncate">{summaryText}</p>
                         </Link>
                       );
                     })}
