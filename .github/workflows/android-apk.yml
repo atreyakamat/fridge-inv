@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          pip install --only-binary=:all: -r requirements.txt && pytest -q
+          pip install --only-binary=:all: --require-hashes -r requirements.lock && pytest -q
         working-directory: backend
 
   database:
