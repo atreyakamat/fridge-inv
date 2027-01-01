@@ -59,12 +59,10 @@
     padding: 0.25rem 1rem;
     text-align: right;
     white-space: normal;
+    flex-wrap: wrap;
   }
   table.stack td .font-mono {
     white-space: nowrap;
-  }
-  .overflow-x-auto table.stack td {
-    flex-wrap: wrap;
   }
   table.stack td::before {
     content: attr(data-label);

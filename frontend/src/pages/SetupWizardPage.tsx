@@ -77,21 +77,21 @@ export function SetupWizardPage() {
 
         <form onSubmit={submit} className="mt-5 space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
           {error && <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
-          <label className="block text-sm font-medium text-slate-700">
+          <label htmlFor="setup-full_name" className="block text-sm font-medium text-slate-700">
             Your name
-            <input required minLength={2} autoComplete="name" value={form.full_name} onChange={set("full_name")} className={field} />
+            <input required minLength={2} autoComplete="name" value={form.full_name} id="setup-full_name" onChange={set("full_name")} className={field} />
           </label>
-          <label className="block text-sm font-medium text-slate-700">
+          <label htmlFor="setup-email" className="block text-sm font-medium text-slate-700">
             Email
-            <input required type="email" autoComplete="username" value={form.email} onChange={set("email")} className={field} />
+            <input required type="email" autoComplete="username" value={form.email} id="setup-email" onChange={set("email")} className={field} />
           </label>
-          <label className="block text-sm font-medium text-slate-700">
+          <label htmlFor="setup-password" className="block text-sm font-medium text-slate-700">
             Password (8 characters or more)
-            <input required minLength={8} maxLength={72} type={show ? "text" : "password"} autoComplete="new-password" value={form.password} onChange={set("password")} className={field} />
+            <input required minLength={8} maxLength={72} type={show ? "text" : "password"} autoComplete="new-password" value={form.password} id="setup-password" onChange={set("password")} className={field} />
           </label>
-          <label className="block text-sm font-medium text-slate-700">
+          <label htmlFor="setup-confirm" className="block text-sm font-medium text-slate-700">
             Password again
-            <input required type={show ? "text" : "password"} autoComplete="new-password" value={form.confirm} onChange={set("confirm")} className={field} />
+            <input required type={show ? "text" : "password"} autoComplete="new-password" value={form.confirm} id="setup-confirm" onChange={set("confirm")} className={field} />
           </label>
           <label className="flex items-center gap-2 text-sm text-slate-600">
             <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Show password

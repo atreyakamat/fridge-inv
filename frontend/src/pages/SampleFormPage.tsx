@@ -269,8 +269,9 @@ export function SampleFormPage() {
         <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">First serial number</label>
+              <label htmlFor="add-1" className="block text-xs font-medium text-slate-700 mb-1.5">First serial number</label>
               <input
+                id="add-1"
                 type="text"
                 required
                 value={serialFrom}
@@ -283,8 +284,9 @@ export function SampleFormPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">Last serial number</label>
+              <label htmlFor="add-2" className="block text-xs font-medium text-slate-700 mb-1.5">Last serial number</label>
               <input
+                id="add-2"
                 type="text"
                 required
                 value={serialTo}
@@ -326,8 +328,9 @@ export function SampleFormPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">Project</label>
+              <label htmlFor="add-3" className="block text-xs font-medium text-slate-700 mb-1.5">Project</label>
               <input
+                id="add-3"
                 type="text"
                 required
                 value={sourceProject}
@@ -338,8 +341,9 @@ export function SampleFormPage() {
               <Chips options={projects} value={sourceProject} onPick={setSourceProject} />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">Sample type (optional)</label>
+              <label htmlFor="add-4" className="block text-xs font-medium text-slate-700 mb-1.5">Sample type (optional)</label>
               <input
+                id="add-4"
                 type="text"
                 value={sampleType}
                 onChange={(e) => setSampleType(e.target.value)}
@@ -357,8 +361,9 @@ export function SampleFormPage() {
             <div className="mt-3 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">Date stored</label>
+              <label htmlFor="add-5" className="block text-xs font-medium text-slate-700 mb-1.5">Date stored</label>
               <input
+                id="add-5"
                 type="date"
                 required
                 value={dateStored}
@@ -367,8 +372,9 @@ export function SampleFormPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">Who looks after them</label>
+              <label htmlFor="add-6" className="block text-xs font-medium text-slate-700 mb-1.5">Who looks after them</label>
               <select
+                id="add-6"
                 value={responsibleUserId}
                 onChange={(e) => setResponsibleUserId(e.target.value)}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white"
@@ -394,8 +400,9 @@ export function SampleFormPage() {
           </label>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Notes (optional)</label>
+            <label htmlFor="add-7" className="block text-xs font-medium text-slate-700 mb-1.5">Notes (optional)</label>
             <textarea
+                id="add-7"
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
