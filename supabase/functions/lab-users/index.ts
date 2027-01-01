@@ -6,8 +6,6 @@
 // and is refused by the database once one exists.
 import { withSupabase } from "npm:@supabase/server@1.10.0";
 
-const EMAIL_DOMAIN = "users.labvault.invalid"; // must match frontend/src/api/supabase.ts
-
 type Fail = { status: number; detail: string };
 const fail = (status: number, detail: string): Fail => ({ status, detail });
 
@@ -38,13 +36,14 @@ export default {
     try {
       const { action, userId = null, data = {} } = await req.json().catch(() => ({}));
       const { password, ...profile } = data;
+      // People sign in with this address, so Auth and the database must store the same form of it.
+      if (typeof profile.email === "string") profile.email = profile.email.trim().toLowerCase();
       if (action !== "bootstrap" && !actor) throw fail(401, "Could not validate credentials");
 
       if (action === "bootstrap" || action === "create") {
         const secret = checkPassword(password);
-        const { username } = await rpc(`check_${action}`, null, null, profile);
-        const email = `${username}@${EMAIL_DOMAIN}`;
-        const created = await admin.auth.admin.createUser({ email, password: secret, email_confirm: true });
+        await rpc(`check_${action}`, null, null, profile);
+        const created = await admin.auth.admin.createUser({ email: profile.email, password: secret, email_confirm: true });
         if (created.error) throw fail(400, `Could not create the sign-in: ${created.error.message}`);
         try {
           return Response.json(await rpc(action, null, created.data.user.id, profile), { status: 201 });
@@ -57,9 +56,12 @@ export default {
       if (action === "update") {
         const secret = password === undefined || password === "" ? null : checkPassword(password);
         const { auth_id } = await rpc("check_update", userId, null, profile);
-        if (secret) {
-          const updated = await admin.auth.admin.updateUserById(auth_id, { password: secret });
-          if (updated.error) throw fail(400, `Could not set the password: ${updated.error.message}`);
+        if (secret || profile.email) {
+          const updated = await admin.auth.admin.updateUserById(auth_id, {
+            ...(secret && { password: secret }),
+            ...(profile.email && { email: profile.email, email_confirm: true }),
+          });
+          if (updated.error) throw fail(400, `Could not update the sign-in: ${updated.error.message}`);
         }
         return Response.json(await rpc("update", userId, null, { ...profile, password_reset: !!secret }));
       }

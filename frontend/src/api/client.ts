@@ -8,7 +8,7 @@ import { Share } from "@capacitor/share";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { isNativeApp } from "../native";
 import type { User } from "../types";
-import { signInEmail, supabase } from "./supabase";
+import { supabase } from "./supabase";
 
 export class ApiError extends Error {
   status: number;
@@ -62,11 +62,11 @@ async function manageUsers<T>(action: string, data: Body = {}, userId?: number):
   return result as T;
 }
 
-async function signIn(username: string, password: string): Promise<User> {
-  const { error } = await supabase.auth.signInWithPassword({ email: signInEmail(username), password });
+async function signIn(email: string, password: string): Promise<User> {
+  const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
   if (error) {
     if (!error.status) throw new ApiError(OFFLINE, 0);
-    throw new ApiError(error.status === 400 ? "Incorrect username or password" : error.message, error.status);
+    throw new ApiError(error.status === 400 ? "Incorrect email or password" : error.message, error.status);
   }
   try {
     return await database<User>("GET", "/auth/me");
@@ -106,14 +106,14 @@ export async function apiRequest<T>(
   const userId = Number(/^\/users\/(\d+)$/.exec(path)?.[1]) || undefined;
 
   if (method === "POST" && path === "/auth/login") {
-    return (await signIn(String(body.username), String(body.password))) as T;
+    return (await signIn(String(body.email), String(body.password))) as T;
   }
   if (method === "POST" && path === "/auth/change-password") {
     return (await changePassword(String(body.current_password), String(body.new_password))) as T;
   }
   if (method === "POST" && path === "/setup/admin") {
     await manageUsers("bootstrap", body);
-    return (await signIn(String(body.username), String(body.password))) as T;
+    return (await signIn(String(body.email), String(body.password))) as T;
   }
   if (method === "POST" && path === "/users") return manageUsers<T>("create", body);
   if (method === "PATCH" && userId) return manageUsers<T>("update", body, userId);

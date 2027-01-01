@@ -17,7 +17,7 @@ The web app and the Android app talk to Supabase directly. There is no server to
 4. In the dashboard, turn off **Authentication > Sign In / Providers > Allow new users to sign up**.
 5. Open the app and create the first administrator straight away: until one exists, whoever opens the app can.
 
-People sign in with a username. Supabase Auth stores it as `<username>@users.labvault.invalid`, so it cannot send
-password-reset emails; an administrator sets a new password from **Users**.
+People sign in with their email address. The app sends no email, so an administrator sets a new password from
+**Users**. The username is only the short name shown inside the app.
 
 The `backend/` folder and Docker files are the previous self-hosted version. They are no longer used by the app.

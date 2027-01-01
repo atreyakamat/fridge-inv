@@ -8,7 +8,7 @@ interface AuthContextValue {
   needsSetup: boolean;
   setupInProgress: boolean;
   setSetupInProgress: (val: boolean) => void;
-  login: (username: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
   completeSetupLogin: (user: User) => void;
   logout: () => void;
   refreshUser: () => Promise<void>;
@@ -88,10 +88,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     refreshUser();
   }, [refreshUser]);
 
-  const login = useCallback(async (username: string, password: string) => {
+  const login = useCallback(async (email: string, password: string) => {
     const me = await apiRequest<User>("/auth/login", {
       method: "POST",
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ email, password }),
     });
     setUser(me);
     setNeedsSetup(false);
