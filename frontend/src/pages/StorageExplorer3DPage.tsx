@@ -375,8 +375,8 @@ export function StorageExplorer3DPage() {
 
         {/* RIGHT LARGE INTERACTIVE 3D VIEWPORT */}
         <div
-          className={`rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.05)] overflow-hidden flex flex-col ${
-            fullscreen ? "h-[82vh]" : "h-[600px] xl:h-[740px]"
+          className={`rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.05)] overflow-hidden flex flex-col max-xl:order-first ${
+            fullscreen ? "h-[82vh]" : "h-[480px] sm:h-[600px] xl:h-[740px]"
           }`}
         >
           {/* 3D Viewport Toolbar */}
@@ -473,7 +473,7 @@ export function StorageExplorer3DPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> Unavailable
               </span>
             </div>
-            <span className="text-slate-400">Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+            <span className="text-slate-400">Drag to turn, pinch to zoom</span>
           </div>
         </div>
       </div>
