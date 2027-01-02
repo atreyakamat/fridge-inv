@@ -18,6 +18,9 @@ export interface Scene3DProps {
   onSelectUnit?: (unitCode: string) => void;
   onSelectTray?: (trayNumber: number) => void;
   onSelectBox?: (box: Box3D) => void;
+  /** Boxes the signed-in person looks after; they get an amber marker. */
+  mineBoxIds?: number[];
+  onDoorClick?: () => void;
 }
 
 const ROWS = ["A", "B", "C", "D", "E"];
@@ -65,9 +68,11 @@ function CameraRig({
 function CabinetShell({
   doorOpen,
   blueprint,
+  onDoorClick,
 }: {
   doorOpen: boolean;
   blueprint: boolean;
+  onDoorClick?: () => void;
 }) {
   const doorPivotRef = useRef<THREE.Group>(null);
   const targetRot = doorOpen ? -1.85 : 0;
@@ -151,7 +156,17 @@ function CabinetShell({
           <meshStandardMaterial color={frameColor} metalness={0.4} roughness={0.4} />
         </mesh>
         {/* Translucent glass pane */}
-        <mesh position={[1.68, 0, 0]}>
+        <mesh
+          position={[1.68, 0, 0]}
+          onClick={
+            onDoorClick && !doorOpen
+              ? (e) => {
+                  e.stopPropagation();
+                  onDoorClick();
+                }
+              : undefined
+          }
+        >
           <boxGeometry args={[3.1, 4.12, 0.03]} />
           <meshPhysicalMaterial
             color={blueprint ? "#5eead4" : "#e0f2fe"}
@@ -178,9 +193,11 @@ function UnitCompartment({
   isSelected,
   isHovered,
   compact,
+  mine,
   onHover,
   onClick,
 }: {
+  mine: boolean;
   unit: Unit3D;
   position: [number, number, number];
   isSelected: boolean;
@@ -236,6 +253,13 @@ function UnitCompartment({
         />
       </RoundedBox>
 
+      {mine && (
+        <mesh position={[0, 0.24, 0.635]}>
+          <boxGeometry args={[0.16, 0.07, 0.02]} />
+          <meshStandardMaterial color="#f59e0b" emissive="#b45309" emissiveIntensity={0.6} />
+        </mesh>
+      )}
+
       {/* Crisp front handle lip */}
       <mesh position={[0, -0.22, 0.63]}>
         <boxGeometry args={[0.26, 0.04, 0.04]} />
@@ -261,6 +285,20 @@ function UnitCompartment({
   );
 }
 
+/** A picked box slides forward out of its tray. */
+function Slide({ out, position, children }: { out: boolean; position: [number, number, number]; children: React.ReactNode }) {
+  const ref = useRef<THREE.Group>(null);
+  useFrame((_, delta) => {
+    if (!ref.current) return;
+    ref.current.position.z = THREE.MathUtils.lerp(ref.current.position.z, position[2] + (out ? 0.5 : 0), Math.min(1, delta * 8));
+  });
+  return (
+    <group ref={ref} position={position}>
+      {children}
+    </group>
+  );
+}
+
 function UnitRackDrilldown({
   unit,
   selectedTrayNumber,
@@ -269,7 +307,9 @@ function UnitRackDrilldown({
   onSelectTray,
   onSelectBox,
   onHoverInfo,
+  mineBoxIds,
 }: {
+  mineBoxIds: number[];
   unit: Unit3D;
   selectedTrayNumber?: number | null;
   selectedBoxCode?: string | null;
@@ -310,6 +350,7 @@ function UnitRackDrilldown({
             isSelected={isTraySelected}
             boxes={trayBoxes}
             selectedBoxCode={selectedBoxCode}
+            mineBoxIds={mineBoxIds}
             compact={compact}
             onSelectTray={() => onSelectTray?.(tNum)}
             onSelectBox={onSelectBox}
@@ -331,7 +372,9 @@ function TrayShelf({
   onSelectTray,
   onSelectBox,
   onHoverInfo,
+  mineBoxIds,
 }: {
+  mineBoxIds: number[];
   trayNumber: number;
   y: number;
   isSelected: boolean;
@@ -399,7 +442,7 @@ function TrayShelf({
         const isBoxSelected = selectedBoxCode === box.location_code;
 
         return (
-          <group key={box.id} position={[x, 0.04, 0.06]}>
+          <Slide key={box.id} out={isBoxSelected} position={[x, 0.04, 0.06]}>
             <RoundedBox
               args={[0.56, 0.42, 1.05]}
               radius={0.03}
@@ -436,6 +479,12 @@ function TrayShelf({
               <boxGeometry args={[0.42, 0.08, 0.02]} />
               <meshStandardMaterial color={isBoxSelected ? "#fef08a" : "#ffffff"} roughness={0.4} />
             </mesh>
+            {mineBoxIds.includes(box.id) && (
+              <mesh position={[0, -0.08, 0.535]}>
+                <boxGeometry args={[0.34, 0.07, 0.02]} />
+                <meshStandardMaterial color="#f59e0b" emissive="#b45309" emissiveIntensity={0.6} />
+              </mesh>
+            )}
             {!compact && (isSelected || isBoxSelected) && (
               <Html position={[0, 0.34, 0.35]} center zIndexRange={[10, 0]}>
                 <div
@@ -449,7 +498,7 @@ function TrayShelf({
                 </div>
               </Html>
             )}
-          </group>
+          </Slide>
         );
       })}
     </group>
@@ -468,6 +517,8 @@ export default function FreezerScene3D({
   onSelectUnit,
   onSelectTray,
   onSelectBox,
+  mineBoxIds = [],
+  onDoorClick,
 }: Scene3DProps) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const [hoveredUnit, setHoveredUnit] = useState<string | null>(null);
@@ -536,11 +587,12 @@ export default function FreezerScene3D({
             compact={compact}
             onSelectTray={onSelectTray}
             onSelectBox={onSelectBox}
+            mineBoxIds={mineBoxIds}
             onHoverInfo={setHoverText}
           />
         ) : (
           <group>
-            <CabinetShell doorOpen={doorOpen} blueprint={blueprint} />
+            <CabinetShell doorOpen={doorOpen} blueprint={blueprint} onDoorClick={onDoorClick} />
 
             {/* 5 × 5 Unit compartments */}
             {ROWS.map((row, rIdx) =>
@@ -574,6 +626,7 @@ export default function FreezerScene3D({
                     isSelected={selectedUnitCode === code}
                     isHovered={hoveredUnit === code}
                     compact={compact}
+                    mine={unit.boxes.some((b) => mineBoxIds.includes(b.id))}
                     onHover={(c) => {
                       setHoveredUnit(c);
                       if (c) {
