@@ -12,10 +12,12 @@ interface Props {
   mine: boolean;
   onClose: () => void;
   onTaken: (batch: SampleBatchInBox) => void;
+  /** Lets the 3D view lift a tube while a sample is on its way out. */
+  onTaking?: (busy: boolean) => void;
 }
 
 /** The inside of an opened box: what is in it, and what you may take out. */
-export function BoxPanel({ box, userId, isAdmin, canWrite, mine, onClose, onTaken }: Props) {
+export function BoxPanel({ box, userId, isAdmin, canWrite, mine, onClose, onTaken, onTaking }: Props) {
   const [confirming, setConfirming] = useState<number | null>(null);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [error, setError] = useState("");
@@ -30,6 +32,7 @@ export function BoxPanel({ box, userId, isAdmin, canWrite, mine, onClose, onTake
     setError("");
     setConfirming(null);
     setLeaving(s.id);
+    onTaking?.(true);
     try {
       await apiRequest(`/samples/${s.id}/archive`, { method: "POST" });
       await new Promise((done) => setTimeout(done, 300)); // let the row finish sliding out
@@ -38,6 +41,7 @@ export function BoxPanel({ box, userId, isAdmin, canWrite, mine, onClose, onTake
       setError(e instanceof Error ? e.message : "Could not take the sample out");
     }
     setLeaving(null);
+    onTaking?.(false);
   };
 
   return (

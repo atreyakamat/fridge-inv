@@ -2,24 +2,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, DoorOpen, Maximize2 } from "lucide-react";
 import { apiRequest } from "../../api/client";
+import { fetchMyBoxes } from "../../api/myBoxes";
 import { useAuth } from "../../context/AuthContext";
-import type { BoxDetail, BoxSummary, Fridge3D, Paginated, Unit3D } from "../../types";
+import type { BoxDetail, Fridge3D, Unit3D } from "../../types";
 import { BoxPanel } from "./BoxPanel";
 import { Freezer3DCanvas } from "./Freezer3DCanvas";
 import { STATUS_HEX } from "./utils";
 
 const chip = "shrink-0 rounded-full border px-3 py-1.5 text-sm";
 const button = "inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700";
-
-async function fetchMyBoxIds(userId: number): Promise<number[]> {
-  const ids: number[] = [];
-  for (let page = 1; ; page++) {
-    const params = { responsible_user_id: userId, page, page_size: 200 };
-    const res = await apiRequest<Paginated<BoxSummary>>("/boxes", { params });
-    ids.push(...res.items.map((b) => b.id));
-    if (!res.items.length || ids.length >= res.total) return ids;
-  }
-}
 
 const plural = (n: number) => `${n} ${n === 1 ? "box" : "boxes"}`;
 
@@ -47,7 +38,7 @@ export function HomeFridge3D() {
     apiRequest<Fridge3D[]>("/storage/overview-3d")
       .then(setFridges)
       .catch(() => setNotice("Could not load the fridges. Check your connection."));
-    if (userId) fetchMyBoxIds(userId).then(setMine).catch(() => {});
+    if (userId) fetchMyBoxes(userId).then((list) => setMine(list.map((b) => b.id))).catch(() => {});
   }, [userId]);
 
   useEffect(load, [load]);

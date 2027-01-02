@@ -107,3 +107,24 @@
     page-break-inside: avoid;
   }
 }
+
+/* Phone app screens: fill the display and stay clear of the system bars. */
+.app-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top));
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom));
+  background: #f7f9fc;
+  overscroll-behavior: none;
+}
+
+@keyframes app-rise {
+  from { transform: translateY(40%); opacity: 0; }
+}
+.app-sheet {
+  animation: app-rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-sheet { animation: none; }
+}
