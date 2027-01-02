@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Box, ChevronRight, Plus, Search, Snowflake } from "lucide-react";
+import { ChevronRight, Plus, Search, Snowflake } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import type { Fridge, SampleBatch } from "../types";
+import { HomeFridge3D } from "../components/3d/HomeFridge3D";
 import { LoadingSpinner } from "../components/ui/CommonUI";
 
 const card = "rounded-xl border border-slate-200 bg-white";
@@ -47,16 +48,13 @@ export function DashboardPage() {
         />
       </form>
 
-      <div className="grid grid-cols-2 gap-3">
-        {canWrite && (
-          <Link to="/samples/new" className="flex items-center justify-center gap-2 rounded-xl bg-teal-600 py-4 text-sm font-semibold text-white">
-            <Plus className="h-5 w-5" /> Add samples
-          </Link>
-        )}
-        <Link to="/storage-3d" className={`${card} flex items-center justify-center gap-2 py-4 text-sm font-semibold text-slate-800`}>
-          <Box className="h-5 w-5" /> 3D view
+      {canWrite && (
+        <Link to="/samples/new" className="flex items-center justify-center gap-2 rounded-xl bg-teal-600 py-4 text-sm font-semibold text-white">
+          <Plus className="h-5 w-5" /> Add samples
         </Link>
-      </div>
+      )}
+
+      {fridges && fridges.length > 0 && <HomeFridge3D />}
 
       <section>
         <h2 className="mb-2 text-sm font-semibold text-slate-700">Fridges</h2>
