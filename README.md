@@ -218,3 +218,16 @@ Covered scenarios:
 ├── docker-compose.yml
 └── .env.example
 ```
+
+## App updates
+
+The Android app has its own screens; the browser and PWA keep the web layout. Add `?app=1` to the web address to preview the app screens.
+
+To let new versions install over the old one, run this once on your computer (needs Java and the GitHub CLI):
+
+```
+gh auth login
+node scripts/make-signing-key.mjs
+```
+
+After that, every build of `main` is signed, published under Releases as `labvault.apk`, and offered inside the app. Back up the `labvault-signing` folder in your home directory.

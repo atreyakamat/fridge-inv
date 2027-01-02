@@ -27,3 +27,7 @@ Thumbs.db
 
 # Database backups
 backups/
+
+# Signing keys never belong in this public repo
+*.jks
+*.keystore

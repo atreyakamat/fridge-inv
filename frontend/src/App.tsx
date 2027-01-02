@@ -25,6 +25,10 @@ import { ProfilePage } from "./pages/ProfilePage";
 import { ReportsPage } from "./pages/ReportsPage";
 import { SearchResultsPage } from "./pages/SearchResultsPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { AppFridge } from "./components/app/AppFridge";
+import { AppHome } from "./components/app/AppHome";
+import { AppPage } from "./components/app/AppPage";
+import { isAppView } from "./native";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading, needsSetup } = useAuth();
@@ -91,14 +95,17 @@ export default function App() {
         }
       />
 
+      {isAppView && <Route path="/" element={<ProtectedRoute><AppHome /></ProtectedRoute>} />}
+      {isAppView && <Route path="/f/:fridgeId" element={<ProtectedRoute><AppFridge /></ProtectedRoute>} />}
+
       <Route
         element={
           <ProtectedRoute>
-            <AppLayout />
+            {isAppView ? <AppPage /> : <AppLayout />}
           </ProtectedRoute>
         }
       >
-        <Route path="/" element={<DashboardPage />} />
+        {!isAppView && <Route path="/" element={<DashboardPage />} />}
 
         <Route path="/fridges" element={<AdminRoute><FridgesPage /></AdminRoute>} />
         <Route path="/fridges/:fridgeId" element={<AdminRoute><FridgeDetailPage /></AdminRoute>} />
