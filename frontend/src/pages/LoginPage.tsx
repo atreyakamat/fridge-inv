@@ -43,7 +43,7 @@ export function LoginPage() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-[#F7F9FC] px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-7">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#142338] text-teal-400 shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b2a5b] text-teal-400 shadow-sm">
             <Snowflake className="h-6 w-6" />
           </div>
           <h1 className="mt-4 text-xl font-semibold tracking-tight text-slate-900">LabVault</h1>

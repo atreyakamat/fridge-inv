@@ -81,7 +81,7 @@ export function MemberDashboard() {
           {canWrite && (
             <Link
               to="/samples/new"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#13549f]"
             >
               <TestTubes className="h-3.5 w-3.5" />
               Register Samples
@@ -143,7 +143,7 @@ export function MemberDashboard() {
               canWrite && (
                 <Link
                   to="/samples/new"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F766E]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-4 py-2 text-xs font-medium text-white hover:bg-[#13549f]"
                 >
                   Register Samples
                 </Link>

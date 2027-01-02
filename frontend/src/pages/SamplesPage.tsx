@@ -104,7 +104,7 @@ export function SamplesPage() {
                   setPage(1);
                 }}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  statusFilter === tab.value ? "bg-[#142338] text-white" : "text-slate-600 hover:bg-slate-100"
+                  statusFilter === tab.value ? "bg-[#0b2a5b] text-white" : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
                 {tab.label}

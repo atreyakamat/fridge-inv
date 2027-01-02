@@ -184,7 +184,7 @@ export function PersonnelDashboard() {
 
         <Link
           to="/samples/new"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] shadow-xs"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#1a6fd0] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#13549f] shadow-xs"
         >
           <PlusCircle className="h-4 w-4" />
           Quick Register
@@ -241,7 +241,7 @@ export function PersonnelDashboard() {
           <button
             type="submit"
             disabled={lookupLoading}
-            className="rounded-lg bg-[#142338] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1e324f] disabled:opacity-60"
+            className="rounded-lg bg-[#0b2a5b] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1e324f] disabled:opacity-60"
           >
             {lookupLoading ? "Looking up..." : "Locate Sample"}
           </button>
@@ -313,7 +313,7 @@ export function PersonnelDashboard() {
                   onClick={() => setSelectedFridgeId(String(f.id))}
                   className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     String(f.id) === selectedFridgeId
-                      ? "border-[#0D9488] bg-[#0D9488] text-white"
+                      ? "border-[#1a6fd0] bg-[#1a6fd0] text-white"
                       : "border-slate-200 bg-white text-slate-700 hover:border-teal-400"
                   }`}
                 >
@@ -503,7 +503,7 @@ export function PersonnelDashboard() {
             <button
               type="submit"
               disabled={qSaving}
-              className="w-full rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#1a6fd0] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#13549f] disabled:opacity-60"
             >
               {qSaving ? "Saving..." : "Save Sample Batch"}
             </button>

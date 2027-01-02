@@ -71,10 +71,10 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   ];
 
   const content = (
-    <div className="flex h-full flex-col bg-[#142338] text-slate-200 w-64 border-r border-[#0e1928]">
+    <div className="flex h-full flex-col bg-[#0b2a5b] text-slate-200 w-64 border-r border-[#0e1928]">
       <div className="flex items-center justify-between px-5 h-16 border-b border-white/10">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0D9488] text-white shadow-xs">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1a6fd0] text-white shadow-xs">
             <Snowflake className="h-4.5 w-4.5" />
           </div>
           <div>
@@ -108,7 +108,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors ${
                       isActive
-                        ? "bg-[#0D9488] text-white"
+                        ? "bg-[#1a6fd0] text-white"
                         : "text-slate-300 hover:bg-white/8 hover:text-white"
                     }`
                   }
@@ -150,7 +150,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-40 flex lg:hidden">
           <div className="fixed inset-0 bg-slate-900/60" onClick={onCloseMobile} />
-          <div className="relative z-50 h-full bg-[#142338] pt-[var(--safe-area-inset-top,env(safe-area-inset-top,0px))] pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))]">{content}</div>
+          <div className="relative z-50 h-full bg-[#0b2a5b] pt-[var(--safe-area-inset-top,env(safe-area-inset-top,0px))] pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))]">{content}</div>
         </div>
       )}
     </>

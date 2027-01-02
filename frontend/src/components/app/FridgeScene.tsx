@@ -23,7 +23,7 @@ export interface FridgeSceneProps {
 const ROWS = ["A", "B", "C", "D", "E"];
 const FOV = 36;
 const AMBER = "#f59e0b";
-const STEEL = "#1f2e42";
+const STEEL = "#0b2a5b";
 
 const drawerPosition = (code: string): [number, number, number] => [
   -1.2 + (Number(code.slice(1)) - 1) * 0.6,
@@ -124,7 +124,7 @@ function Door({ open, onTap }: { open: boolean; onTap: () => void }) {
         <boxGeometry args={[3.1, 4.12, 0.03]} /* NOSONAR three.js prop */ />
         <meshStandardMaterial color="#e0f2fe" transparent opacity={0.16} depthWrite={false} /* NOSONAR three.js prop */ />
       </mesh>
-      <Slab size={[0.07, 1.3, 0.09]} position={[3.12, 0.15, 0.13]} color="#94a3b8" metal={0.8} />
+      <Slab size={[0.07, 1.3, 0.09]} position={[3.12, 0.15, 0.13]} color="#8fd3ff" metal={0.8} />
     </group>
   );
 }
@@ -132,15 +132,15 @@ function Door({ open, onTap }: { open: boolean; onTap: () => void }) {
 function Cabinet({ fridge, unit, mine, doorOpen, onDoor, onUnit }: FridgeSceneProps) {
   return (
     <group>
-      <Slab size={[3.4, 4.4, 0.14]} position={[0, 0, -0.85]} color="#e8edf3" />
-      <Slab size={[0.16, 4.4, 1.8]} position={[-1.62, 0, 0]} color="#dce3ec" />
-      <Slab size={[0.16, 4.4, 1.8]} position={[1.62, 0, 0]} color="#dce3ec" />
+      <Slab size={[3.4, 4.4, 0.14]} position={[0, 0, -0.85]} color="#d6efff" />
+      <Slab size={[0.16, 4.4, 1.8]} position={[-1.62, 0, 0]} color="#ffffff" />
+      <Slab size={[0.16, 4.4, 1.8]} position={[1.62, 0, 0]} color="#ffffff" />
       <Slab size={[3.44, 0.26, 1.9]} position={[0, 2.3, 0]} color={STEEL} />
       <Slab size={[3.44, 0.34, 1.9]} position={[0, -2.34, 0]} color={STEEL} />
-      <Slab size={[1.1, 0.05, 0.02]} position={[0, 2.3, 0.97]} color="#14b8a6" />
+      <Slab size={[1.1, 0.05, 0.02]} position={[0, 2.3, 0.97]} color="#55b8fb" />
 
       {fridge.units.map((u) => {
-        const used = u.occupied_boxes > 0 ? STATUS_HEX.OCCUPIED.fill : u.reserved_boxes > 0 ? STATUS_HEX.RESERVED.fill : "#cbd5e1";
+        const used = u.occupied_boxes > 0 ? STATUS_HEX.OCCUPIED.fill : u.reserved_boxes > 0 ? STATUS_HEX.RESERVED.fill : "#c9e4f8";
         const isOut = unit?.code === u.code;
         const [x, y] = drawerPosition(u.code);
         return (
@@ -148,7 +148,7 @@ function Cabinet({ fridge, unit, mine, doorOpen, onDoor, onUnit }: FridgeScenePr
             <RoundedBox args={[0.52, 0.68, 1.2]} radius={0.03} onClick={doorOpen ? tap(() => onUnit(u.code)) : undefined}>
               <meshStandardMaterial color={used} roughness={0.4} metalness={0.1} /* NOSONAR three.js prop */ />
             </RoundedBox>
-            <Slab size={[0.26, 0.045, 0.04]} position={[0, -0.22, 0.61]} color="#334155" metal={0.6} />
+            <Slab size={[0.26, 0.045, 0.04]} position={[0, -0.22, 0.61]} color="#13549f" metal={0.6} />
             {u.boxes.some((b) => mine.includes(b.id)) && <Slab size={[0.18, 0.08, 0.02]} position={[0, 0.23, 0.61]} color={AMBER} />}
           </group>
         );
@@ -181,7 +181,7 @@ function SampleBox({ box, open, mine, label, taking, onTap }: {
   useFrame((_, delta) => {
     if (lid.current) lid.current.rotation.x = ease(lid.current.rotation.x, open ? -2.1 : 0, delta, 6);
   });
-  const color = box.status === "EMPTY" ? "#cbd5e1" : STATUS_HEX[box.status].fill;
+  const color = box.status === "EMPTY" ? "#c9e4f8" : STATUS_HEX[box.status].fill;
   const tubes = Math.min(box.active_batch_count, 8);
 
   return (
@@ -207,7 +207,7 @@ function SampleBox({ box, open, mine, label, taking, onTap }: {
               </mesh>
               <mesh position={[0, 0.2, 0]} /* NOSONAR three.js prop */>
                 <cylinderGeometry args={[0.068, 0.068, 0.07, 16]} /* NOSONAR three.js prop */ />
-                <meshStandardMaterial color="#0d9488" />
+                <meshStandardMaterial color="#1a6fd0" />
               </mesh>
             </Glide>
           );
@@ -228,7 +228,7 @@ function SampleBox({ box, open, mine, label, taking, onTap }: {
 function Rack({ unit, tray, boxId, mine, taking, onTray, onBox }: FridgeSceneProps & { unit: Unit3D }) {
   return (
     <group>
-      <Slab size={[2.7, 3.35, 0.08]} position={[0, 0, -0.52]} color="#334155" />
+      <Slab size={[2.7, 3.35, 0.08]} position={[0, 0, -0.52]} color="#13549f" />
       <Slab size={[0.07, 3.35, 1.0]} position={[-1.33, 0, -0.04]} color={STEEL} metal={0.5} />
       <Slab size={[0.07, 3.35, 1.0]} position={[1.33, 0, -0.04]} color={STEEL} metal={0.5} />
       {[1, 2, 3, 4].map((t) => {
@@ -237,7 +237,7 @@ function Rack({ unit, tray, boxId, mine, taking, onTray, onBox }: FridgeScenePro
           <Glide key={t} to={[0, shelfY(t), out ? 1.15 : 0]}>
             <mesh position={[0, -0.23, 0]} onClick={tap(() => onTray(t))} /* NOSONAR three.js prop */>
               <boxGeometry args={[2.56, 0.07, 0.94]} /* NOSONAR three.js prop */ />
-              <meshStandardMaterial color={out ? "#0d9488" : "#94a3b8"} roughness={0.35} metalness={0.6} /* NOSONAR three.js prop */ />
+              <meshStandardMaterial color={out ? "#1a6fd0" : "#8fd3ff"} roughness={0.35} metalness={0.6} /* NOSONAR three.js prop */ />
             </mesh>
             {!tray && <Label position={[-1.5, 0, 0.5]}>T{t}</Label>}
             {unit.boxes
@@ -306,7 +306,7 @@ export default function FridgeScene(props: FridgeSceneProps) {
       }}
     >
       <Canvas dpr={[1, 2]} camera={{ fov: FOV, near: 0.1, far: 100, position: [0, 0.5, 12] }}>
-        <color attach="background" args={["#eef3f8"]} /* NOSONAR three.js prop */ />
+        <color attach="background" args={["#eaf6ff"]} /* NOSONAR three.js prop */ />
         <hemisphereLight args={["#f8fafc", "#64748b", 1.15]} /* NOSONAR three.js prop */ />
         <directionalLight position={[4, 7, 8]} intensity={1.3} /* NOSONAR three.js prop */ />
         <CameraFit {...view} />

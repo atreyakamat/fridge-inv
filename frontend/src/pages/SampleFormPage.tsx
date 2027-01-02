@@ -425,7 +425,7 @@ export function SampleFormPage() {
             <button
               type="button"
               onClick={goToStep2}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-5 py-2 text-sm font-medium text-white hover:bg-[#0F766E]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-5 py-2 text-sm font-medium text-white hover:bg-[#13549f]"
             >
               Next: pick a box <ArrowRight className="h-4 w-4" />
             </button>
@@ -464,7 +464,7 @@ export function SampleFormPage() {
                     }}
                     className={`rounded-lg border p-3 text-left transition-colors ${
                       active
-                        ? "border-[#0D9488] bg-[#0D9488] text-white"
+                        ? "border-[#1a6fd0] bg-[#1a6fd0] text-white"
                         : "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-teal-400"
                     }`}
                   >
@@ -488,7 +488,7 @@ export function SampleFormPage() {
                 {fridgeMap.units.map((u) => {
                   const active = u.code === unitCode;
                   const tone = active
-                    ? "border-[#0D9488] bg-[#0D9488] text-white font-semibold"
+                    ? "border-[#1a6fd0] bg-[#1a6fd0] text-white font-semibold"
                     : u.occupied_boxes > 0
                     ? "border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500"
                     : u.reserved_boxes > 0
@@ -530,7 +530,7 @@ export function SampleFormPage() {
                       }}
                       className={`rounded-lg border px-3 py-2.5 text-left transition-colors ${
                         active
-                          ? "border-[#0D9488] bg-[#0D9488] text-white"
+                          ? "border-[#1a6fd0] bg-[#1a6fd0] text-white"
                           : "border-slate-200 bg-slate-50 text-slate-800 hover:border-teal-400"
                       }`}
                     >
@@ -561,7 +561,7 @@ export function SampleFormPage() {
                       onClick={() => setSelectedBox(b)}
                       className={`text-left rounded-xl border-2 p-3.5 transition-all ${
                         active
-                          ? "border-[#0D9488] bg-teal-50"
+                          ? "border-[#1a6fd0] bg-teal-50"
                           : disabled
                           ? "border-red-200 bg-red-50/50 opacity-60 cursor-not-allowed"
                           : "border-slate-200 bg-white hover:border-teal-400"
@@ -595,7 +595,7 @@ export function SampleFormPage() {
               type="button"
               disabled={!selectedBox || submitting}
               onClick={handleSave}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-5 py-2 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-5 py-2 text-sm font-medium text-white hover:bg-[#13549f] disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4" />
               {submitting ? "Saving…" : selectedBox ? `Save to ${selectedBox.location_code}` : "Pick a box"}

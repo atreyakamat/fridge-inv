@@ -165,7 +165,7 @@ export function UsersPage() {
 
         <button
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f]"
         >
           <Plus className="h-4 w-4" />
           Add person
@@ -218,7 +218,7 @@ export function UsersPage() {
                   <tr key={u.id} className="hover:bg-slate-50/70">
                     <td className="px-5 py-3.5 whitespace-nowrap">
                       <Link to={`/users/${u.id}`} className="inline-flex items-center gap-2.5 group">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#142338]/8 text-[#142338] text-xs font-semibold">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0b2a5b]/8 text-[#0b2a5b] text-xs font-semibold">
                           {userInitials(u.full_name)}
                         </span>
                         <span className="font-semibold text-slate-900 group-hover:text-teal-700">
@@ -357,7 +357,7 @@ export function UsersPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-60"
+              className="rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f] disabled:opacity-60"
             >
               {submitting ? "Saving..." : editing ? "Save Changes" : "Add person"}
             </button>

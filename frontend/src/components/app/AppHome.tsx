@@ -6,8 +6,10 @@ import { fetchMyBoxes } from "../../api/myBoxes";
 import { useAuth } from "../../context/AuthContext";
 import type { BoxSummary, Fridge3D } from "../../types";
 import { UpdateBanner } from "./UpdateBanner";
+import { AdminOverview } from "../AdminOverview";
+import { BUILD } from "../../updates";
 
-const round = "flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-700 shadow-sm";
+const round = "flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white";
 const row = "flex w-full items-center gap-3 rounded-xl px-3 py-3.5 text-left text-base text-slate-800 active:bg-slate-100";
 
 /** The app's first screen: who you are, then which fridge. */
@@ -28,8 +30,8 @@ export function AppHome() {
 
   return (
     <div className="app-screen overflow-y-auto px-5">
-      <header className="flex items-center justify-between gap-3 py-4">
-        <h1 className="truncate text-2xl font-semibold text-slate-900">Hi, {user?.full_name.split(" ")[0]}</h1>
+      <header className="my-3 flex shrink-0 items-center justify-between gap-3 rounded-3xl bg-[#0b2a5b] px-5 py-5">
+        <h1 className="truncate text-2xl font-semibold text-white">Hi, {user?.full_name.split(" ")[0]}</h1>
         <div className="flex gap-2">
           <Link to="/search" aria-label="Find a sample" className={round}>
             <Search className="h-5 w-5" />
@@ -42,7 +44,13 @@ export function AppHome() {
 
       <UpdateBanner />
 
-      <h2 className="mb-3 mt-2 text-base text-slate-500">Choose a fridge</h2>
+      {isAdmin && (
+        <div className="shrink-0">
+          <AdminOverview />
+        </div>
+      )}
+
+      <h2 className="mb-3 mt-4 text-base text-slate-500">Choose a fridge</h2>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       {!fridges && !error && <p className="text-sm text-slate-500">Loading…</p>}
       {fridges?.length === 0 && (
@@ -58,7 +66,7 @@ export function AppHome() {
           return (
             <li key={f.id}>
               <Link to={`/f/${f.id}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition active:scale-[0.98]">
-                <span className="flex h-14 w-12 items-center justify-center rounded-lg bg-slate-800 text-teal-300">
+                <span className="flex h-14 w-12 items-center justify-center rounded-lg bg-[#0b2a5b] text-teal-300">
                   <Snowflake className="h-6 w-6" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -90,6 +98,7 @@ export function AppHome() {
             {isAdmin && <Link to="/fridges" className={row}><Snowflake className="h-5 w-5" /> Manage fridges</Link>}
             {isAdmin && <Link to="/users" className={row}><Users className="h-5 w-5" /> People</Link>}
             <button type="button" onClick={logout} className={row}><LogOut className="h-5 w-5" /> Sign out</button>
+            {BUILD > 0 && <p className="px-3 pt-2 text-xs text-slate-400">Version {BUILD}</p>}
           </div>
         </div>
       )}

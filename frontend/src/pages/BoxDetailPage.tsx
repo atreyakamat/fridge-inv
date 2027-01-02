@@ -193,7 +193,7 @@ export function BoxDetailPage() {
             {canWrite && box.status !== "UNAVAILABLE" && (
               <Link
                 to={`/samples/new?box_id=${box.id}`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#13549f]"
               >
                 <Plus className="h-3.5 w-3.5" /> Register Samples
               </Link>
@@ -293,7 +293,7 @@ export function BoxDetailPage() {
                       key={u.id}
                       className="rounded-lg border border-slate-200 bg-white px-3 py-2 flex items-center gap-2.5"
                     >
-                      <span className="h-7 w-7 rounded-full bg-[#142338]/10 text-[#142338] flex items-center justify-center text-[11px] font-semibold">
+                      <span className="h-7 w-7 rounded-full bg-[#0b2a5b]/10 text-[#0b2a5b] flex items-center justify-center text-[11px] font-semibold">
                         {u.full_name.slice(0, 1).toUpperCase()}
                       </span>
                       <div>
@@ -327,7 +327,7 @@ export function BoxDetailPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
                   active
-                    ? "border-[#0D9488] text-teal-800 bg-white rounded-t-lg"
+                    ? "border-[#1a6fd0] text-teal-800 bg-white rounded-t-lg"
                     : "border-transparent text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -528,7 +528,7 @@ export function BoxDetailPage() {
                   () => setEditOpen(false)
                 )
               }
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-60"
+              className="rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f] disabled:opacity-60"
             >
               Save Notes
             </button>
@@ -573,7 +573,7 @@ export function BoxDetailPage() {
               setAssignOpen(false);
               setConfirmAssignOpen(true);
             }}
-            className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E]"
+            className="rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f]"
           >
             Review Assignment
           </button>
@@ -707,7 +707,7 @@ export function BoxDetailPage() {
               className={`rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-60 ${
                 statusModal === "unavailable"
                   ? "bg-red-600 hover:bg-red-700"
-                  : "bg-[#0D9488] hover:bg-[#0F766E]"
+                  : "bg-[#1a6fd0] hover:bg-[#13549f]"
               }`}
             >
               Confirm
@@ -763,7 +763,7 @@ export function BoxDetailPage() {
                 setMoveOpen(false);
                 setConfirmMoveOpen(true);
               }}
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-50"
+              className="rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f] disabled:opacity-50"
             >
               Continue
             </button>

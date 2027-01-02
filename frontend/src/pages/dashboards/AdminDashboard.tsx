@@ -100,10 +100,10 @@ export function AdminDashboard() {
           <Link to="/users?create=1" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
             <UserPlus className="h-3.5 w-3.5 text-slate-500" /> Create User
           </Link>
-          <Link to="/samples/new" className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E]">
+          <Link to="/samples/new" className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#13549f]">
             <TestTubes className="h-3.5 w-3.5" /> Register Sample
           </Link>
-          <Link to="/fridges?create=1" className="inline-flex items-center gap-1.5 rounded-lg bg-[#142338] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1c304d]">
+          <Link to="/fridges?create=1" className="inline-flex items-center gap-1.5 rounded-lg bg-[#0b2a5b] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1c304d]">
             <Plus className="h-3.5 w-3.5" /> Register Fridge
           </Link>
         </div>
@@ -145,7 +145,7 @@ export function AdminDashboard() {
                     item.done ? "border-emerald-200 bg-emerald-50/50" : "border-slate-200 bg-[#F7F9FC] hover:border-teal-400"
                   }`}
                 >
-                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${item.done ? "bg-emerald-500 text-white" : "bg-[#142338] text-white"}`}>
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${item.done ? "bg-emerald-500 text-white" : "bg-[#0b2a5b] text-white"}`}>
                     {item.done ? <CheckCircle2 className="h-3.5 w-3.5" /> : item.step}
                   </span>
                   <div className="min-w-0">
@@ -180,7 +180,7 @@ export function AdminDashboard() {
         <div className="xl:col-span-5 rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.04)] overflow-hidden flex flex-col min-h-[430px]">
           <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-slate-100">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#142338] text-teal-400">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0b2a5b] text-teal-400">
                 <Box className="h-3.5 w-3.5" />
               </div>
               <div className="min-w-0">
@@ -236,7 +236,7 @@ export function AdminDashboard() {
             </div>
             <Link
               to={active3DFridge ? `/storage-3d?fridge=${active3DFridge.id}` : "/storage-3d"}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#13549f]"
             >
               Open 3D Storage Explorer <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -259,7 +259,7 @@ export function AdminDashboard() {
             title="No fridges registered yet"
             description="Register your first fridge to automatically create 25 units, 100 trays, and 400 boxes."
             action={
-              <Link to="/fridges?create=1" className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]">
+              <Link to="/fridges?create=1" className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13549f]">
                 <Plus className="h-3.5 w-3.5" /> Register First Fridge
               </Link>
             }
@@ -314,9 +314,9 @@ export function AdminDashboard() {
 
             <div className="mt-5 space-y-2.5 text-xs">
               {[
-                { key: "ADMIN", label: "Administrators", dot: "bg-[#142338]" },
+                { key: "ADMIN", label: "Administrators", dot: "bg-[#0b2a5b]" },
                 { key: "MEMBER", label: "Members", dot: "bg-blue-500" },
-                { key: "LAB_USER", label: "Lab Personnel", dot: "bg-[#0D9488]" },
+                { key: "LAB_USER", label: "Lab Personnel", dot: "bg-[#1a6fd0]" },
                 { key: "VIEWER", label: "Viewers", dot: "bg-slate-400" },
               ].map((r) => (
                 <div key={r.key} className="flex items-center justify-between">

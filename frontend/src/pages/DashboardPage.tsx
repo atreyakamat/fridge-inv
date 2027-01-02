@@ -5,6 +5,7 @@ import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import type { Fridge, SampleBatch } from "../types";
 import { HomeFridge3D } from "../components/3d/HomeFridge3D";
+import { AdminOverview } from "../components/AdminOverview";
 import { LoadingSpinner } from "../components/ui/CommonUI";
 
 const card = "rounded-xl border border-slate-200 bg-white";
@@ -35,6 +36,8 @@ export function DashboardPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <h1 className="text-xl font-semibold text-slate-900">Hello, {user?.full_name.split(" ")[0]}</h1>
+
+      {isAdmin && <AdminOverview />}
 
       <form onSubmit={find} className="relative">
         <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />

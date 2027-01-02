@@ -45,7 +45,7 @@ export function UserDetailPage() {
 
       <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#142338] text-base font-semibold text-white">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0b2a5b] text-base font-semibold text-white">
             {userInitials(user.full_name)}
           </div>
           <div>

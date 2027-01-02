@@ -105,7 +105,7 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
               className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors"
             >
               <Bell className="h-4.5 w-4.5" />
-              <span className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#0D9488]" />
+              <span className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#1a6fd0]" />
             </button>
 
             {notifOpen && (
@@ -159,7 +159,7 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
                 }}
                 className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white pl-1.5 pr-2.5 py-1 hover:bg-slate-50 transition-colors"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#142338] text-[11px] font-semibold text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#0b2a5b] text-[11px] font-semibold text-white">
                   {userInitials(user.full_name)}
                 </span>
                 <span className="hidden sm:block text-xs font-medium text-slate-800 max-w-[130px] truncate">

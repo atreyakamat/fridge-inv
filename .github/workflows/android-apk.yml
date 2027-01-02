@@ -67,10 +67,14 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/labvault.jks"
             echo "KEYSTORE_FILE=$RUNNER_TEMP/labvault.jks" >> "$GITHUB_ENV"
-            echo "BUILD_NUMBER=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
-            echo "VITE_BUILD_NUMBER=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
           fi
+          echo "BUILD_NUMBER=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          echo "VITE_BUILD_NUMBER=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
       - run: npm run build
+      - name: Pack the screens for in-app updates
+        run: |
+          native=$(grep -oP 'NATIVE_VERSION = \K[0-9]+' src/updates.ts)
+          (cd dist && zip -qr "$RUNNER_TEMP/web-n$native.zip" .)
       - run: npx --no-install cap sync android
       - name: Build the APK
         working-directory: frontend/android
@@ -88,15 +92,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: labvault-apk
-          path: ${{ runner.temp }}/labvault.apk
+          path: |
+            ${{ runner.temp }}/labvault.apk
+            ${{ runner.temp }}/web-n*.zip
           if-no-files-found: error
-    outputs:
-      signed: ${{ env.KEYSTORE_FILE != '' }}
 
-  # Publishes signed builds so the app can offer them as updates.
+  # Publishes each build of main; installed apps pick up new screens from here.
   release:
     needs: apk
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.apk.outputs.signed == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -107,6 +111,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "build-$GITHUB_RUN_NUMBER" labvault.apk --repo "$GITHUB_REPOSITORY" \
+          gh release create "build-$GITHUB_RUN_NUMBER" labvault.apk web-n*.zip --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --latest --title "LabVault build $GITHUB_RUN_NUMBER" \
-            --notes "Install over the previous version."
+            --notes "Installed apps update their screens by themselves. Use labvault.apk for a first install."

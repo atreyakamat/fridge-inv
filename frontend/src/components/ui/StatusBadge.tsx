@@ -3,7 +3,7 @@ import type { BoxStatus, FridgeStatus, SampleBatchStatus, UserRole } from "../..
 const BOX_STATUS_STYLES: Record<BoxStatus, { bg: string; dot: string; label: string }> = {
   EMPTY: { bg: "bg-slate-100 text-slate-700 border-slate-200", dot: "bg-slate-400", label: "Empty" },
   OCCUPIED: { bg: "bg-emerald-50 text-emerald-700 border-emerald-200", dot: "bg-emerald-500", label: "Occupied" },
-  RESERVED: { bg: "bg-blue-50 text-blue-700 border-blue-200", dot: "bg-blue-500", label: "Reserved" },
+  RESERVED: { bg: "bg-violet-50 text-violet-700 border-violet-200", dot: "bg-violet-500", label: "Reserved" },
   UNAVAILABLE: { bg: "bg-red-50 text-red-700 border-red-200", dot: "bg-red-500", label: "Unavailable" },
 };
 
@@ -48,7 +48,7 @@ export function SampleStatusBadge({ status }: { status: SampleBatchStatus }) {
 
 export function RoleBadge({ role }: { role: UserRole }) {
   const map: Record<UserRole, { cls: string; label: string }> = {
-    ADMIN: { cls: "bg-[#142338]/10 text-[#142338] border-[#142338]/20", label: "Administrator" },
+    ADMIN: { cls: "bg-[#0b2a5b]/10 text-[#0b2a5b] border-[#0b2a5b]/20", label: "Administrator" },
     MEMBER: { cls: "bg-blue-50 text-blue-700 border-blue-200", label: "Member" },
     LAB_USER: { cls: "bg-teal-50 text-teal-700 border-teal-200", label: "Lab Personnel" },
     VIEWER: { cls: "bg-slate-100 text-slate-600 border-slate-200", label: "Viewer" },
