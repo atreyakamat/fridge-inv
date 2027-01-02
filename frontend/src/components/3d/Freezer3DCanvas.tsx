@@ -22,7 +22,7 @@ class WebGLErrorBoundary extends Component<
 function Fallback2DGrid({ fridge, selectedUnitCode, onSelectUnit, blueprint }: Scene3DProps) {
   if (blueprint || !fridge) {
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center bg-[#142338] text-slate-200 p-4">
+      <div className="w-full h-full flex flex-col items-center justify-center bg-[#0b2a5b] text-slate-200 p-4">
         <div className="grid grid-cols-5 gap-1.5 max-w-[200px] w-full">
           {Array.from({ length: 25 }).map((_, i) => (
             <div key={i} className="aspect-square rounded border border-teal-400/40 bg-teal-500/15" />
@@ -47,7 +47,7 @@ function Fallback2DGrid({ fridge, selectedUnitCode, onSelectUnit, blueprint }: S
           const st = getUnitStatus(u);
           const color =
             selectedUnitCode === u.code
-              ? "bg-[#0D9488] text-white border-[#0D9488]"
+              ? "bg-[#1a6fd0] text-white border-[#1a6fd0]"
               : st === "OCCUPIED"
               ? "bg-emerald-100 text-emerald-900 border-emerald-300"
               : st === "RESERVED"
@@ -87,7 +87,7 @@ export function Freezer3DCanvas(props: Scene3DProps) {
       <Suspense
         fallback={
           <div className="w-full h-full flex flex-col items-center justify-center bg-[#eef3f8] text-slate-500">
-            <Loader2 className="h-5 w-5 animate-spin text-[#0D9488] mb-2" />
+            <Loader2 className="h-5 w-5 animate-spin text-[#1a6fd0] mb-2" />
             <span className="text-xs">Loading interactive 3D view...</span>
           </div>
         }

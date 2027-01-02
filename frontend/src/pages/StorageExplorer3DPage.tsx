@@ -95,7 +95,7 @@ export function StorageExplorer3DPage() {
         action={
           <Link
             to="/fridges?create=1"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f]"
           >
             <Plus className="h-4 w-4" /> Register Fridge
           </Link>
@@ -110,7 +110,7 @@ export function StorageExplorer3DPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 flex items-center gap-2.5">
-            <Box className="h-6 w-6 text-[#0D9488]" />
+            <Box className="h-6 w-6 text-[#1a6fd0]" />
             3D Storage Explorer
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -160,7 +160,7 @@ export function StorageExplorer3DPage() {
                       onClick={() => selectFridge(f.id)}
                       className={`rounded-lg border px-3.5 py-2.5 text-left transition-all flex items-center justify-between gap-2 ${
                         active
-                          ? "border-[#0D9488] bg-teal-50/60 ring-1 ring-[#0D9488]/30"
+                          ? "border-[#1a6fd0] bg-teal-50/60 ring-1 ring-[#1a6fd0]/30"
                           : "border-slate-200 bg-white hover:border-teal-300"
                       }`}
                     >
@@ -232,7 +232,7 @@ export function StorageExplorer3DPage() {
                         <div
                           key={tNum}
                           className={`rounded-lg border p-2.5 transition-colors ${
-                            isTrayActive ? "border-[#0D9488] bg-teal-50/40" : "border-slate-200 bg-slate-50/50"
+                            isTrayActive ? "border-[#1a6fd0] bg-teal-50/40" : "border-slate-200 bg-slate-50/50"
                           }`}
                         >
                           <button
@@ -249,7 +249,7 @@ export function StorageExplorer3DPage() {
                             {boxes.map((b) => {
                               const isSel = selectedBox?.id === b.id;
                               const bCls = isSel
-                                ? "border-[#0D9488] bg-[#0D9488] text-white"
+                                ? "border-[#1a6fd0] bg-[#1a6fd0] text-white"
                                 : b.status === "OCCUPIED"
                                 ? "border-emerald-300 bg-emerald-100 text-emerald-900"
                                 : b.status === "RESERVED"
@@ -318,14 +318,14 @@ export function StorageExplorer3DPage() {
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Link
                       to={`/boxes/${selectedBox.id}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#142338] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1e324f]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0b2a5b] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1e324f]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" /> View Box Details
                     </Link>
                     {canWrite && selectedBox.status !== "UNAVAILABLE" && (
                       <Link
                         to={`/samples/new?box_id=${selectedBox.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E]"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#13549f]"
                       >
                         <Plus className="h-3.5 w-3.5" /> Register Samples
                       </Link>

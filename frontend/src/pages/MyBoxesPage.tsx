@@ -33,7 +33,7 @@ export function MyBoxesPage() {
         {canWrite && (
           <Link
             to="/samples/new"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f]"
           >
             <Plus className="h-4 w-4" />
             Register Samples
@@ -51,7 +51,7 @@ export function MyBoxesPage() {
           action={
             <Link
               to="/storage"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f]"
             >
               Open Storage Explorer
             </Link>

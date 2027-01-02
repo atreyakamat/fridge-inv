@@ -57,7 +57,7 @@ export function SetupWizardPage() {
     <div className="min-h-screen flex items-center justify-center bg-[#F7F9FC] px-4 py-8">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#142338] text-teal-300">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b2a5b] text-teal-300">
             <Snowflake className="h-6 w-6" />
           </span>
           <h1 className="mt-3 text-xl font-semibold text-slate-900">Create your admin account</h1>

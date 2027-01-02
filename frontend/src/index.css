@@ -1,10 +1,33 @@
 @import "tailwindcss";
 
 @theme {
+  /* Dark blue, candy blue and white. These replace the teal and green the screens were written with. */
+  --color-teal-50: #eff8ff;
+  --color-teal-100: #dbf0ff;
+  --color-teal-200: #bfe5ff;
+  --color-teal-300: #8fd3ff;
+  --color-teal-400: #55b8fb;
+  --color-teal-500: #2b97ee;
+  --color-teal-600: #1a6fd0;
+  --color-teal-700: #13549f;
+  --color-teal-800: #0f3f7a;
+  --color-teal-900: #0b2a5b;
+  --color-teal-950: #071b3b;
+  --color-emerald-50: #eff8ff;
+  --color-emerald-100: #dbf0ff;
+  --color-emerald-200: #bfe5ff;
+  --color-emerald-300: #8fd3ff;
+  --color-emerald-400: #55b8fb;
+  --color-emerald-500: #2b97ee;
+  --color-emerald-600: #1a6fd0;
+  --color-emerald-700: #13549f;
+  --color-emerald-800: #0f3f7a;
+  --color-emerald-900: #0b2a5b;
+  --color-emerald-950: #071b3b;
   --color-canvas: #F7F9FC;
-  --color-sidebar: #142338;
-  --color-brand: #0D9488;
-  --color-brand-hover: #0F766E;
+  --color-sidebar: #0b2a5b;
+  --color-brand: #1a6fd0;
+  --color-brand-hover: #13549f;
   --color-accent-blue: #3B82F6;
 }
 

@@ -1,5 +1,6 @@
 import { App } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
+import { CapacitorUpdater } from "@capgo/capacitor-updater";
 
 export const isNativeApp = Capacitor.isNativePlatform();
 
@@ -12,6 +13,8 @@ export const isAppView = isNativeApp || sessionStorage.getItem("labvault.appView
 
 // Android's back button steps back one screen, and leaves the app from the first one.
 if (isNativeApp) {
+  // Confirms this version starts properly; without it the updater rolls back.
+  void CapacitorUpdater.notifyAppReady();
   void App.addListener("backButton", ({ canGoBack }) => {
     if (canGoBack) window.history.back();
     else void App.exitApp();

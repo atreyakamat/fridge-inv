@@ -223,11 +223,6 @@ Covered scenarios:
 
 The Android app has its own screens; the browser and PWA keep the web layout. Add `?app=1` to the web address to preview the app screens.
 
-To let new versions install over the old one, run this once on your computer (needs Java and the GitHub CLI):
+Every build of `main` is published under Releases. An installed app downloads the new screens and applies them the next time it is closed. A new APK is needed only when `NATIVE_VERSION` in `frontend/src/updates.ts` goes up.
 
-```
-gh auth login
-node scripts/make-signing-key.mjs
-```
-
-After that, every build of `main` is signed, published under Releases as `labvault.apk`, and offered inside the app. Back up the `labvault-signing` folder in your home directory.
+Optional: `node scripts/make-signing-key.mjs` (needs Java and the GitHub CLI) gives every APK the same key, so a new APK installs over the old one. Back up the `labvault-signing` folder it creates.

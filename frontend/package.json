@@ -13,6 +13,7 @@
     "@capacitor/core": "^8.7.2",
     "@capacitor/filesystem": "^8.1.7",
     "@capacitor/share": "^8.0.4",
+    "@capgo/capacitor-updater": "^8.54.17",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@supabase/supabase-js": "^2.121.0",

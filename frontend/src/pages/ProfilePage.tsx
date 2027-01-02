@@ -70,7 +70,7 @@ export function ProfilePage() {
       {/* Profile Header Card */}
       <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#142338] text-lg font-semibold text-white">
+          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#0b2a5b] text-lg font-semibold text-white">
             {userInitials(profile.full_name)}
           </div>
           <div>
@@ -160,7 +160,7 @@ export function ProfilePage() {
         <button
           type="submit"
           disabled={pwSaving}
-          className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-60"
+          className="rounded-lg bg-[#1a6fd0] px-4 py-2 text-sm font-medium text-white hover:bg-[#13549f] disabled:opacity-60"
         >
           {pwSaving ? "Updating..." : "Update Password"}
         </button>

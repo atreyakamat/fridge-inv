@@ -20,7 +20,7 @@ export function FridgeCard({
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#142338]/5 text-[#142338] border border-slate-200/80">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0b2a5b]/5 text-[#0b2a5b] border border-slate-200/80">
               <Snowflake className="h-4.5 w-4.5" />
             </div>
             <div className="min-w-0">

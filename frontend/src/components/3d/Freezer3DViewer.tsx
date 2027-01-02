@@ -319,7 +319,7 @@ export function Freezer3DViewer({
         pushBox(0, 0, -0.58, 2.35, 2.65, 0.14, {
           top: "#1e293b",
           front: "#0f172a",
-          side: "#142338",
+          side: "#0b2a5b",
           stroke: "#334155",
         });
 
@@ -363,8 +363,8 @@ export function Freezer3DViewer({
               isFocusedBox
                 ? {
                     top: "#5eead4",
-                    front: "#14b8a6",
-                    side: "#0f766e",
+                    front: "#55b8fb",
+                    side: "#13549f",
                     stroke: "#fef08a",
                   }
                 : {
@@ -394,7 +394,7 @@ export function Freezer3DViewer({
         pushBox(0, 0.05, -0.62, 2.34, 2.86, 0.14, {
           top: "#1e293b",
           front: "#0f172a",
-          side: "#142338",
+          side: "#0b2a5b",
           stroke: "#334155",
         });
 
@@ -402,28 +402,28 @@ export function Freezer3DViewer({
         pushBox(-1.11, 0.05, -0.02, 0.12, 2.86, 1.12, {
           top: "#334155",
           front: "#1e293b",
-          side: "#142338",
+          side: "#0b2a5b",
           stroke: "#0f172a",
         });
         pushBox(1.11, 0.05, -0.02, 0.12, 2.86, 1.12, {
           top: "#334155",
           front: "#1e293b",
-          side: "#142338",
+          side: "#0b2a5b",
           stroke: "#0f172a",
         });
 
         // Top cap + LabVault teal status LED strip
         pushBox(0, 1.48, -0.02, 2.34, 0.16, 1.24, {
           top: "#475569",
-          front: "#142338",
+          front: "#0b2a5b",
           side: "#1e293b",
           stroke: "#0f172a",
         });
         pushBox(0, 1.48, 0.61, 0.62, 0.04, 0.02, {
           top: "#5eead4",
-          front: "#14b8a6",
-          side: "#0d9488",
-          stroke: "#0f766e",
+          front: "#55b8fb",
+          side: "#1a6fd0",
+          stroke: "#13549f",
         });
 
         // 5x5 Units inside the freezer cavity
@@ -447,8 +447,8 @@ export function Freezer3DViewer({
                 0.76,
                 {
                   top: "#38bdf8",
-                  front: "#0d9488",
-                  side: "#0f766e",
+                  front: "#1a6fd0",
+                  side: "#13549f",
                   stroke: "#5eead4",
                 },
                 { alpha: 0.24, lw: 0.7 }

@@ -133,7 +133,7 @@ function CabinetShell({
       {/* Recessed LabVault teal status LED strip */}
       <mesh position={[0, 2.34, 0.96]}>
         <boxGeometry args={[1.15, 0.05, 0.02]} />
-        <meshStandardMaterial color="#14b8a6" emissive="#0d9488" emissiveIntensity={1.6} />
+        <meshStandardMaterial color="#55b8fb" emissive="#1a6fd0" emissiveIntensity={1.6} />
       </mesh>
 
       {/* Hinged translucent glass door (pivot on left front corner) */}
@@ -243,8 +243,8 @@ function UnitCompartment({
         }}
       >
         <meshStandardMaterial
-          color={isSelected ? "#0d9488" : pal.fill}
-          emissive={isSelected ? "#0f766e" : isHovered ? pal.emissive : "#000000"}
+          color={isSelected ? "#1a6fd0" : pal.fill}
+          emissive={isSelected ? "#13549f" : isHovered ? pal.emissive : "#000000"}
           emissiveIntensity={isSelected ? 0.35 : isHovered ? 0.25 : 0}
           roughness={st === "EMPTY" ? 0.62 : 0.38}
           metalness={0.12}
@@ -272,7 +272,7 @@ function UnitCompartment({
           <div
             className={`pointer-events-none select-none rounded px-1.5 py-0.5 text-[10px] font-mono font-bold shadow-xs whitespace-nowrap ${
               isSelected
-                ? "bg-[#0D9488] text-white"
+                ? "bg-[#1a6fd0] text-white"
                 : "bg-white/92 text-slate-900 border border-slate-300/80"
             }`}
           >
@@ -412,7 +412,7 @@ function TrayShelf({
         }}
       >
         <meshStandardMaterial
-          color={isSelected ? "#0d9488" : "#94a3b8"}
+          color={isSelected ? "#1a6fd0" : "#94a3b8"}
           roughness={0.35}
           metalness={0.65}
         />
@@ -426,7 +426,7 @@ function TrayShelf({
             onClick={onSelectTray}
             className={`rounded-md px-2 py-0.5 text-[11px] font-mono font-bold shadow-xs border transition-colors ${
               isSelected
-                ? "bg-[#0D9488] text-white border-[#0D9488]"
+                ? "bg-[#1a6fd0] text-white border-[#1a6fd0]"
                 : "bg-white text-slate-800 border-slate-300 hover:border-teal-500"
             }`}
           >
@@ -467,8 +467,8 @@ function TrayShelf({
               }}
             >
               <meshStandardMaterial
-                color={isBoxSelected ? "#14b8a6" : pal.fill}
-                emissive={isBoxSelected ? "#0d9488" : pal.emissive}
+                color={isBoxSelected ? "#55b8fb" : pal.fill}
+                emissive={isBoxSelected ? "#1a6fd0" : pal.emissive}
                 emissiveIntensity={isBoxSelected ? 0.45 : box.status === "EMPTY" ? 0 : 0.14}
                 roughness={0.35}
                 metalness={0.12}
@@ -490,7 +490,7 @@ function TrayShelf({
                 <div
                   className={`pointer-events-none select-none rounded px-1.5 py-0.5 text-[10px] font-mono font-semibold shadow-xs ${
                     isBoxSelected
-                      ? "bg-[#142338] text-white"
+                      ? "bg-[#0b2a5b] text-white"
                       : "bg-white/95 text-slate-800 border border-slate-300"
                   }`}
                 >
@@ -606,8 +606,8 @@ export default function FreezerScene3D({
                   return (
                     <RoundedBox key={code} args={[0.52, 0.68, 1.2]} radius={0.03} position={[x, y, 0]}>
                       <meshStandardMaterial
-                        color="#2dd4bf"
-                        emissive="#0d9488"
+                        color="#8fd3ff"
+                        emissive="#1a6fd0"
                         emissiveIntensity={0.28}
                         transparent
                         opacity={0.45}

@@ -97,7 +97,7 @@ export function StorageExplorerPage() {
 
         <Link
           to={selectedId ? `/storage-3d?fridge=${selectedId}` : "/storage-3d"}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#142338] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1e324f]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0b2a5b] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1e324f]"
         >
           <Box className="h-3.5 w-3.5 text-teal-400" />
           Open 3D Explorer
@@ -114,7 +114,7 @@ export function StorageExplorerPage() {
               onClick={() => navigate(`/storage/${f.id}`)}
               className={`rounded-xl border p-4 text-left transition-all ${
                 active
-                  ? "border-[#0D9488] bg-white ring-2 ring-[#0D9488]/15 shadow-xs"
+                  ? "border-[#1a6fd0] bg-white ring-2 ring-[#1a6fd0]/15 shadow-xs"
                   : "border-slate-200/80 bg-white hover:border-teal-300"
               }`}
             >
