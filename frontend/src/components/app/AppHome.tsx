@@ -77,8 +77,9 @@ export function AppHome() {
       </ul>
 
       {menu && (
-        <div className="fixed inset-0 z-40 flex items-end bg-slate-900/40" onClick={() => setMenu(false)}>
-          <div className="app-sheet w-full rounded-t-3xl bg-white p-3" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-40 flex items-end">
+          <button type="button" aria-label="Close menu" onClick={() => setMenu(false)} className="absolute inset-0 bg-slate-900/40" />
+          <div className="app-sheet relative w-full rounded-t-3xl bg-white p-3">
             <div className="flex items-center justify-between px-3 pb-1">
               <p className="truncate text-sm text-slate-500">{user?.email}</p>
               <button type="button" aria-label="Close" onClick={() => setMenu(false)} className="p-2 text-slate-500">

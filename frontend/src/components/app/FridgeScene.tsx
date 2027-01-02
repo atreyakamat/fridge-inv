@@ -53,7 +53,7 @@ function Glide({ to, scale = 1, from, fromScale, children }: {
     g.scale.setScalar(ease(g.scale.x, scale, delta));
   });
   return (
-    <group ref={ref} position={start.current.position} scale={start.current.scale}>
+    <group ref={ref} position={start.current.position} scale={start.current.scale} /* NOSONAR three.js prop */>
       {children}
     </group>
   );
@@ -102,9 +102,9 @@ function Slab({ size, position, color, metal = 0.3 }: {
   metal?: number;
 }) {
   return (
-    <mesh position={position}>
-      <boxGeometry args={size} />
-      <meshStandardMaterial color={color} roughness={0.45} metalness={metal} />
+    <mesh position={position} /* NOSONAR three.js prop */>
+      <boxGeometry args={size} /* NOSONAR three.js prop */ />
+      <meshStandardMaterial color={color} roughness={0.45} metalness={metal} /* NOSONAR three.js prop */ />
     </mesh>
   );
 }
@@ -115,14 +115,14 @@ function Door({ open, onTap }: { open: boolean; onTap: () => void }) {
     if (ref.current) ref.current.rotation.y = ease(ref.current.rotation.y, open ? -2.05 : 0, delta, 5);
   });
   return (
-    <group ref={ref} position={[-1.68, 0, 0.9]}>
+    <group ref={ref} position={[-1.68, 0, 0.9]} /* NOSONAR three.js prop */>
       <Slab size={[3.36, 0.14, 0.08]} position={[1.68, 2.12, 0]} color={STEEL} />
       <Slab size={[3.36, 0.14, 0.08]} position={[1.68, -2.12, 0]} color={STEEL} />
       <Slab size={[0.14, 4.38, 0.08]} position={[0.07, 0, 0]} color={STEEL} />
       <Slab size={[0.14, 4.38, 0.08]} position={[3.29, 0, 0]} color={STEEL} />
-      <mesh position={[1.68, 0, 0]} onClick={open ? undefined : tap(onTap)}>
-        <boxGeometry args={[3.1, 4.12, 0.03]} />
-        <meshStandardMaterial color="#e0f2fe" transparent opacity={0.16} depthWrite={false} />
+      <mesh position={[1.68, 0, 0]} onClick={open ? undefined : tap(onTap)} /* NOSONAR three.js prop */>
+        <boxGeometry args={[3.1, 4.12, 0.03]} /* NOSONAR three.js prop */ />
+        <meshStandardMaterial color="#e0f2fe" transparent opacity={0.16} depthWrite={false} /* NOSONAR three.js prop */ />
       </mesh>
       <Slab size={[0.07, 1.3, 0.09]} position={[3.12, 0.15, 0.13]} color="#94a3b8" metal={0.8} />
     </group>
@@ -144,9 +144,9 @@ function Cabinet({ fridge, unit, mine, doorOpen, onDoor, onUnit }: FridgeScenePr
         const isOut = unit?.code === u.code;
         const [x, y] = drawerPosition(u.code);
         return (
-          <group key={u.id} position={[x, y, 0]} visible={!isOut}>
+          <group key={u.id} position={[x, y, 0]} visible={!isOut} /* NOSONAR three.js prop */>
             <RoundedBox args={[0.52, 0.68, 1.2]} radius={0.03} onClick={doorOpen ? tap(() => onUnit(u.code)) : undefined}>
-              <meshStandardMaterial color={used} roughness={0.4} metalness={0.1} />
+              <meshStandardMaterial color={used} roughness={0.4} metalness={0.1} /* NOSONAR three.js prop */ />
             </RoundedBox>
             <Slab size={[0.26, 0.045, 0.04]} position={[0, -0.22, 0.61]} color="#334155" metal={0.6} />
             {u.boxes.some((b) => mine.includes(b.id)) && <Slab size={[0.18, 0.08, 0.02]} position={[0, 0.23, 0.61]} color={AMBER} />}
@@ -202,11 +202,11 @@ function SampleBox({ box, open, mine, label, taking, onTap }: {
           return (
             <Glide key={i} to={[x, leaving ? 0.75 : 0.06, z]} from={[x, -0.1, z]}>
               <mesh>
-                <cylinderGeometry args={[0.06, 0.06, 0.34, 16]} />
-                <meshStandardMaterial color="#f8fafc" roughness={0.2} metalness={0.1} />
+                <cylinderGeometry args={[0.06, 0.06, 0.34, 16]} /* NOSONAR three.js prop */ />
+                <meshStandardMaterial color="#f8fafc" roughness={0.2} metalness={0.1} /* NOSONAR three.js prop */ />
               </mesh>
-              <mesh position={[0, 0.2, 0]}>
-                <cylinderGeometry args={[0.068, 0.068, 0.07, 16]} />
+              <mesh position={[0, 0.2, 0]} /* NOSONAR three.js prop */>
+                <cylinderGeometry args={[0.068, 0.068, 0.07, 16]} /* NOSONAR three.js prop */ />
                 <meshStandardMaterial color="#0d9488" />
               </mesh>
             </Glide>
@@ -214,9 +214,9 @@ function SampleBox({ box, open, mine, label, taking, onTap }: {
         })}
 
       {/* Lid, hinged at the back */}
-      <group ref={lid} position={[0, 0.18, -0.4]}>
+      <group ref={lid} position={[0, 0.18, -0.4]} /* NOSONAR three.js prop */>
         <RoundedBox args={[0.56, 0.06, 0.82]} radius={0.02} position={[0, 0, 0.4]}>
-          <meshStandardMaterial color={color} roughness={0.35} />
+          <meshStandardMaterial color={color} roughness={0.35} /* NOSONAR three.js prop */ />
         </RoundedBox>
       </group>
       {label && <Label position={[0, -0.14, 0.55]}>{box.code}</Label>}
@@ -235,9 +235,9 @@ function Rack({ unit, tray, boxId, mine, taking, onTray, onBox }: FridgeScenePro
         const out = tray === t;
         return (
           <Glide key={t} to={[0, shelfY(t), out ? 1.15 : 0]}>
-            <mesh position={[0, -0.23, 0]} onClick={tap(() => onTray(t))}>
-              <boxGeometry args={[2.56, 0.07, 0.94]} />
-              <meshStandardMaterial color={out ? "#0d9488" : "#94a3b8"} roughness={0.35} metalness={0.6} />
+            <mesh position={[0, -0.23, 0]} onClick={tap(() => onTray(t))} /* NOSONAR three.js prop */>
+              <boxGeometry args={[2.56, 0.07, 0.94]} /* NOSONAR three.js prop */ />
+              <meshStandardMaterial color={out ? "#0d9488" : "#94a3b8"} roughness={0.35} metalness={0.6} /* NOSONAR three.js prop */ />
             </mesh>
             {!tray && <Label position={[-1.5, 0, 0.5]}>T{t}</Label>}
             {unit.boxes
@@ -306,12 +306,12 @@ export default function FridgeScene(props: FridgeSceneProps) {
       }}
     >
       <Canvas dpr={[1, 2]} camera={{ fov: FOV, near: 0.1, far: 100, position: [0, 0.5, 12] }}>
-        <color attach="background" args={["#eef3f8"]} />
-        <hemisphereLight args={["#f8fafc", "#64748b", 1.15]} />
-        <directionalLight position={[4, 7, 8]} intensity={1.3} />
+        <color attach="background" args={["#eef3f8"]} /* NOSONAR three.js prop */ />
+        <hemisphereLight args={["#f8fafc", "#64748b", 1.15]} /* NOSONAR three.js prop */ />
+        <directionalLight position={[4, 7, 8]} intensity={1.3} /* NOSONAR three.js prop */ />
         <CameraFit {...view} />
         <Glide to={[0, 0, unit ? -1.4 : 0]}>
-          <group rotation={[0, turn ? yaw - 0.18 : 0, 0]}>
+          <group rotation={[0, turn ? yaw - 0.18 : 0, 0]} /* NOSONAR three.js prop */>
             <Cabinet {...props} />
           </group>
         </Glide>
